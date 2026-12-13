@@ -1,0 +1,7 @@
+Falha no passo 2 (bash engine/setup_voz.sh) em 2026-12-13 00:55 UTC:
+
+ERROR: Could not find a version that satisfies the requirement piper-tts (from versions: none)
+ERROR: No matching distribution found for piper-tts
+
+Causa: NameResolutionError("HTTPSConnection(host='pypi.org', port=443): Failed to resolve 'pypi.org' ([Errno -2] Name or service not known)")
+O acesso de rede do ambiente de nuvem está desligado nesta conta, então pip (pypi.org) e o download da voz (huggingface.co) são recusados. A narração não foi gerada.
