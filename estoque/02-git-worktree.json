@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "AGENTES EM PARALELO",
+      "text": "Rode 3 agentes ao mesmo tempo sem conflito",
+      "dur": 3.2,
+      "voz": "Quer rodar três agentes de IA ao mesmo tempo no mesmo repositório, sem um atropelar o outro?"
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O problema",
+      "body": "Dois agentes na mesma pasta editam os mesmos arquivos e brigam pelo mesmo branch.",
+      "dur": 4.3,
+      "voz": "Se dois agentes trabalham na mesma pasta, eles editam os mesmos arquivos e brigam pelo mesmo branch."
+    },
+    {
+      "type": "code",
+      "title": "A solução: git worktree",
+      "lang": "bash",
+      "code": "git worktree add ../login -b login\ngit worktree add ../busca -b busca\ngit worktree list",
+      "dur": 6.5,
+      "voz": "Com git worktree, cada tarefa ganha a própria pasta e o próprio branch, todos ligados ao mesmo repositório."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Um agente por pasta",
+      "body": "Abra um agente em cada worktree. Quando terminar, revise e faça o merge como um PR normal.",
+      "dur": 4.5,
+      "voz": "Abra um agente em cada pasta. Quando cada um terminar, você revisa e faz o merge como um pull request normal."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Depois, limpe",
+      "body": "git worktree remove ../login apaga a pasta extra sem mexer no seu branch principal.",
+      "dur": 4.0,
+      "voz": "No final, git worktree remove apaga a pasta extra sem mexer no seu branch principal."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que ainda espera um agente terminar",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Manda pro dev que ainda fica esperando um agente terminar pra começar outro."
+    }
+  ],
+  "legenda": "Rode 3 agentes de IA ao mesmo tempo sem conflito ⚡\n\nDois agentes na mesma pasta editam os mesmos arquivos e disputam o mesmo branch. O git worktree resolve: cada tarefa ganha uma pasta e um branch próprios, todos ligados ao mesmo repositório.\n\nComo fazer:\n1️⃣ git worktree add ../login -b login (uma pasta por tarefa)\n2️⃣ Abra um agente em cada pasta\n3️⃣ Revise e faça o merge como um PR normal\n4️⃣ git worktree remove ../login pra limpar\n\nQuantos agentes você já rodou em paralelo? 👇\n\n💾 Salva pra usar no próximo projeto\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#agentesdeia #git #programacao #claudecode"
+}

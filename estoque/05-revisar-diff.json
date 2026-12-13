@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ANTES DO COMMIT",
+      "text": "Nunca commite o código do agente sem isso",
+      "dur": 3.0,
+      "voz": "Nunca faça commit do código que o agente escreveu sem fazer isso antes."
+    },
+    {
+      "type": "code",
+      "title": "Veja o tamanho da mudança:",
+      "lang": "bash",
+      "code": "git diff --stat",
+      "dur": 4.5,
+      "voz": "Primeiro, veja o tamanho da mudança. Se você pediu uma correção pequena e mudaram vinte arquivos, desconfie."
+    },
+    {
+      "type": "code",
+      "title": "Aprove pedaço por pedaço:",
+      "lang": "bash",
+      "code": "git add -p",
+      "dur": 5.5,
+      "voz": "Depois use git add com traço p. O git mostra cada trecho alterado e você aprova ou recusa um por um."
+    },
+    {
+      "type": "point",
+      "n": "",
+      "title": "Procure o que não pediu",
+      "body": "Arquivos fora do escopo, testes apagados, dependências novas e configs alteradas.",
+      "dur": 4.5,
+      "voz": "Procure o que você não pediu: arquivos fora do escopo, testes apagados, dependências novas e configurações alteradas."
+    },
+    {
+      "type": "cta",
+      "text": "O agente escreve. Quem assina é você.",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "O agente escreve, mas quem assina o commit é você. Me segue pra mais dicas."
+    }
+  ],
+  "legenda": "Nunca commite o código do agente sem revisar 👀\n\nAgentes de IA às vezes \"ajudam demais\": mexem em arquivos fora do escopo, apagam testes que estavam falhando ou adicionam dependências sem avisar.\n\nRevisão rápida em 2 comandos:\n1️⃣ git diff --stat → mostra quantos arquivos e linhas mudaram\n2️⃣ git add -p → você aprova cada trecho, um por um\n\nO que procurar:\n• arquivos que você não pediu pra mudar\n• testes apagados ou \"pulados\"\n• dependências novas\n• configs alteradas\n\nO agente escreve. Quem assina o commit é você.\n\nQual foi a coisa mais estranha que um agente já mudou no seu código? 👇\n\n💾 Salva pra próxima revisão\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#agentesdeia #git #codereview #programacao"
+}

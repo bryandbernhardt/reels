@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "TÉCNICA",
+      "text": "O melhor prompt pra agente é um teste",
+      "dur": 3.0,
+      "voz": "O melhor prompt que você pode dar pra um agente de código é um teste."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Teste é especificação",
+      "body": "Um teste diz exatamente o que precisa funcionar. Sem ambiguidade, sem interpretação.",
+      "dur": 4.2,
+      "voz": "Um teste diz exatamente o que precisa funcionar, sem espaço pra interpretação."
+    },
+    {
+      "type": "code",
+      "title": "Escreva o teste antes:",
+      "lang": "python",
+      "code": "def test_desconto_vip():\n    pedido = Pedido(total=100)\n    pedido.aplicar_cupom(\"VIP\")\n    assert pedido.total == 80",
+      "dur": 6.5,
+      "voz": "Escreva o teste do comportamento que você quer, com a entrada e o resultado esperado."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Deixe o agente iterar",
+      "body": "Peça: faça esse teste passar sem alterar o teste. O agente roda, erra, corrige e repete sozinho.",
+      "dur": 4.6,
+      "voz": "Depois peça: faça esse teste passar sem alterar o teste. O agente roda, erra, corrige e repete sozinho."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Bônus: regressão grátis",
+      "body": "O teste fica no projeto e protege a feature para sempre.",
+      "dur": 3.8,
+      "voz": "E de bônus, o teste fica no projeto e protege essa funcionalidade pra sempre."
+    },
+    {
+      "type": "cta",
+      "text": "Salva pra usar no próximo bug",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Salva pra usar no próximo bug e me segue pra mais."
+    }
+  ],
+  "legenda": "O melhor prompt pra agente de código é um teste ✅\n\nDescrever em texto o que você quer abre espaço pra interpretação. Um teste não: ele define a entrada e o resultado esperado, e o agente sabe exatamente quando terminou.\n\nComo usar:\n1️⃣ Escreva o teste do comportamento que você quer\n2️⃣ Peça: \"faça esse teste passar sem alterar o teste\"\n3️⃣ Deixe o agente rodar, errar e corrigir sozinho\n\nBônus: o teste fica no projeto e vira proteção contra regressão.\n\nVocê já usa TDD com agentes de IA? 👇\n\n💾 Salva pra usar no próximo bug\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#agentesdeia #tdd #python #programacao"
+}

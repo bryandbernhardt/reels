@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "DICA DE AGENTE",
+      "text": "Seu agente de IA esquece o projeto toda vez?",
+      "dur": 3.2,
+      "voz": "Seu agente de IA esquece como funciona o seu projeto toda vez que você abre uma sessão nova?"
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Crie um arquivo de memória",
+      "body": "Agentes de código leem um arquivo de instruções na raiz do repo: AGENTS.md na maioria, CLAUDE.md no Claude Code.",
+      "dur": 4.8,
+      "voz": "A solução é um arquivo de instruções na raiz do repositório. A maioria dos agentes lê o agents ponto md, e o Claude Code lê o claude ponto md."
+    },
+    {
+      "type": "code",
+      "title": "O que colocar nele:",
+      "lang": "markdown",
+      "code": "# Projeto\n- Stack: Next.js + Postgres\n- Testes: npm test\n- Nunca editar /migrations\n- Commits em português",
+      "dur": 6.5,
+      "voz": "Coloque a stack, o comando de testes, o que o agente nunca pode tocar e as convenções do time."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Curto e específico",
+      "body": "Regras claras valem mais que textão. Se o agente errou duas vezes, vira uma linha nova no arquivo.",
+      "dur": 4.5,
+      "voz": "Mantenha curto e específico. Toda vez que o agente errar a mesma coisa duas vezes, isso vira uma regra nova."
+    },
+    {
+      "type": "cta",
+      "text": "Salva e cria o seu hoje",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.2,
+      "voz": "Salva esse vídeo e cria o seu hoje. E me segue pra mais dicas de agentes de IA."
+    }
+  ],
+  "legenda": "Seu agente de IA esquece o projeto toda vez? 🧠\n\nAgentes de código como Claude Code, Codex e Cursor começam cada sessão do zero. O jeito de dar memória a eles é um arquivo de instruções na raiz do repositório: AGENTS.md (padrão aberto lido pela maioria dos agentes) ou CLAUDE.md (no Claude Code).\n\nO que colocar:\n1️⃣ Stack e comandos (como rodar, testar e buildar)\n2️⃣ O que o agente nunca pode tocar\n3️⃣ Convenções do time (estilo, commits, nomes)\n\nRegra de ouro: se o agente errou a mesma coisa duas vezes, vira uma linha nova no arquivo.\n\nVocê já usa um AGENTS.md ou CLAUDE.md nos seus projetos? 👇\n\n💾 Salva pra criar o seu\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#agentesdeia #claudecode #programacao #produtividadedev"
+}

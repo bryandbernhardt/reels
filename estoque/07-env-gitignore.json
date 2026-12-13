@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "SEGURANÇA DEV",
+      "text": "Seu .env pode estar no GitHub agora",
+      "dur": 3.0,
+      "voz": "Seu arquivo ponto env pode estar público no GitHub agora mesmo."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Como acontece",
+      "body": "Um git add . antes de configurar o .gitignore e suas chaves vão junto no commit.",
+      "dur": 4.2,
+      "voz": "Basta um git add ponto antes de configurar o gitignore, e suas chaves vão junto no commit."
+    },
+    {
+      "type": "code",
+      "title": "Corrija agora:",
+      "lang": "bash",
+      "code": "echo \".env\" >> .gitignore\ngit rm --cached .env\ngit commit -m \"remove .env\"",
+      "dur": 6.5,
+      "voz": "Adicione o ponto env no gitignore, tire ele do controle do git com git rm traço traço cached e faça o commit."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Já foi pro remoto?",
+      "body": "Remover não basta: o arquivo continua no histórico. Revogue e gere chaves novas na hora.",
+      "dur": 4.6,
+      "voz": "Se já foi pro repositório remoto, remover não basta, porque o arquivo continua no histórico. Revogue e gere chaves novas na hora."
+    },
+    {
+      "type": "cta",
+      "text": "Confere o seu repo agora",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Confere o seu repositório agora e me segue pra mais dicas."
+    }
+  ],
+  "legenda": "Seu .env pode estar no GitHub agora 🔑\n\nAcontece mais do que parece: um \"git add .\" antes de configurar o .gitignore e suas chaves de API vão junto no commit. Com agentes de IA commitando por você, o risco aumenta.\n\nComo corrigir:\n1️⃣ echo \".env\" >> .gitignore\n2️⃣ git rm --cached .env (tira do git, mantém o arquivo local)\n3️⃣ Commit da correção\n\n⚠️ Se já foi para o repositório remoto, remover não basta: o arquivo continua no histórico. Revogue as chaves e gere novas imediatamente.\n\nVocê já vazou (ou quase vazou) uma chave? 👇\n\n💾 Salva e confere seus repos\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#segurancadainformacao #git #programacao #dev"
+}

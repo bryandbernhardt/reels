@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "EXPLICADO RÁPIDO",
+      "text": "MCP em 30 segundos",
+      "dur": 2.8,
+      "voz": "MCP explicado em trinta segundos."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O que é",
+      "body": "Model Context Protocol: um padrão aberto para conectar agentes de IA a ferramentas e dados externos.",
+      "dur": 4.6,
+      "voz": "MCP é o Model Context Protocol, um padrão aberto pra conectar agentes de IA a ferramentas e dados externos."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Pense numa porta USB",
+      "body": "Cada ferramenta cria um servidor MCP uma vez, e qualquer agente compatível consegue usar.",
+      "dur": 4.6,
+      "voz": "Pense numa porta USB: cada ferramenta cria um servidor MCP uma vez, e qualquer agente compatível consegue usar."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Na prática",
+      "body": "Seu agente consulta o banco, abre issues no GitHub ou lê seus docs sem você copiar e colar nada.",
+      "dur": 4.6,
+      "voz": "Na prática, seu agente consulta o banco, abre issues no GitHub ou lê seus documentos sem você copiar e colar nada."
+    },
+    {
+      "type": "point",
+      "n": 4,
+      "title": "Cuidado",
+      "body": "Um servidor MCP roda com as suas permissões. Instale só de fontes confiáveis.",
+      "dur": 4.0,
+      "voz": "Só cuidado: um servidor MCP roda com as suas permissões. Instale só de fontes confiáveis."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pra quem ainda não entendeu MCP",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.3,
+      "voz": "Manda pra quem ainda não entendeu o que é MCP, e me segue."
+    }
+  ],
+  "legenda": "MCP em 30 segundos 🔌\n\nMCP (Model Context Protocol) é um padrão aberto, criado pela Anthropic, para conectar agentes de IA a ferramentas e fontes de dados externas.\n\nResumo:\n1️⃣ Funciona como uma porta USB: a ferramenta cria um servidor MCP uma vez e qualquer agente compatível usa\n2️⃣ Na prática: o agente consulta banco de dados, abre issues no GitHub ou lê seus documentos sem copiar e colar\n3️⃣ Atenção: um servidor MCP roda com as suas permissões, então instale só de fontes confiáveis\n\nQual servidor MCP você mais usa (ou quer testar)? 👇\n\n💾 Salva pra explicar pro time\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#mcp #agentesdeia #inteligenciaartificial #programacao"
+}

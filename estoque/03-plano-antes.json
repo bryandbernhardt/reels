@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ERRO COMUM",
+      "text": "Pare de pedir código direto pro agente",
+      "dur": 3.0,
+      "voz": "Pare de pedir código direto pro seu agente de IA."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Peça o plano primeiro",
+      "body": "Antes de qualquer código, peça que o agente explique o que vai mudar, em quais arquivos e por quê.",
+      "dur": 4.5,
+      "voz": "Primeiro peça o plano: o que ele vai mudar, em quais arquivos e por quê."
+    },
+    {
+      "type": "code",
+      "title": "Prompt que funciona:",
+      "lang": "prompt",
+      "code": "Antes de editar, leia o código\ne me mostre um plano em passos.\nListe os arquivos que vai mudar.\nSó implemente depois do meu ok.",
+      "dur": 6.8,
+      "voz": "Um prompt simples assim já muda tudo. O agente lê o código, mostra o plano e só implementa depois do seu ok."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Corrija no plano, não no código",
+      "body": "Ajustar uma linha do plano custa segundos. Desfazer 300 linhas de código errado custa a tarde.",
+      "dur": 4.5,
+      "voz": "Corrigir o plano custa segundos. Desfazer trezentas linhas de código errado custa a sua tarde inteira."
+    },
+    {
+      "type": "cta",
+      "text": "Testa no próximo prompt",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Testa isso no seu próximo prompt e me segue pra mais dicas."
+    }
+  ],
+  "legenda": "Pare de pedir código direto pro agente 🛑\n\nO erro mais comum com agentes de IA é pular o planejamento. Quando o agente sai codando, ele chuta a arquitetura, e você só descobre o erro no fim.\n\nFaça assim:\n1️⃣ Peça para ele ler o código antes de editar\n2️⃣ Peça um plano em passos com os arquivos que vai mudar\n3️⃣ Corrija o plano e só então libere a implementação\n\nAjustar uma linha do plano custa segundos. Desfazer centenas de linhas de código errado custa a tarde.\n\nVocê pede plano antes ou deixa o agente ir direto? 👇\n\n💾 Salva o prompt\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#agentesdeia #promptengineering #programacao #inteligenciaartificial"
+}
