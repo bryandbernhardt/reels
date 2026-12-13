@@ -3,6 +3,10 @@
 
 Usage: python3 render_reel.py roteiro.json saida.mp4
 
+Narracao: cada cena pode ter "voz": "texto falado em pt-BR". Com Piper instalado
+(engine/setup_voz.sh), a fala e gerada e a cena estica ate caber o audio.
+Use --exigir-voz para falhar se a voz nao estiver disponivel.
+
 Script format:
 {
   "handle": "@bryandbernhardt.dev",
@@ -18,9 +22,12 @@ import json, math, os, re, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-BG0, BG1 = (21, 27, 43), (7, 9, 15)
-TEAL, VIOLET = (94, 234, 212), (129, 140, 248)
-WHITE, GREY, DIM = (241, 245, 249), (148, 163, 184), (71, 85, 105)
+# Paleta quente tirada da foto de perfil (laranja / ambar / marrom)
+BG0, BG1 = (58, 30, 12), (16, 8, 3)
+TEAL, VIOLET = (251, 176, 64), (234, 102, 26)   # TEAL = ambar, VIOLET = laranja
+WHITE, GREY, DIM = (250, 243, 234), (205, 176, 146), (128, 98, 74)
+CODE_BG, CODE_LINE, GRID = (26, 15, 8, 255), (74, 48, 30, 255), (40, 22, 10)
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 F = "/usr/share/fonts/opentype/inter/"
 MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 MONOB = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"
@@ -54,9 +61,9 @@ def background():
     bg = small.resize((W, H), Image.BICUBIC)
     d = ImageDraw.Draw(bg)
     for x in range(0, W, 90):
-        d.line([(x, 0), (x, H)], fill=(24, 30, 44), width=1)
+        d.line([(x, 0), (x, H)], fill=GRID, width=1)
     for y in range(0, H, 90):
-        d.line([(0, y), (W, y)], fill=(24, 30, 44), width=1)
+        d.line([(0, y), (W, y)], fill=GRID, width=1)
     return Image.blend(small.resize((W, H), Image.BICUBIC), bg, 0.35)
 
 
@@ -104,14 +111,26 @@ def place(frame, el, x, y, t, delay=0.0, dur=0.45, dy=40):
 
 
 # ---------- static chrome ----------
+def avatar(size, ring=4):
+    """Foto de perfil redonda com anel em gradiente."""
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    m = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, size - 1, size - 1], fill=255)
+    out.paste(grad_h(size, size).convert("RGBA"), (0, 0), m)
+    inner = size - 2 * ring
+    ph = Image.open(os.path.join(ASSETS, "avatar.jpg")).convert("RGBA").resize((inner, inner), Image.LANCZOS)
+    mi = Image.new("L", (inner, inner), 0)
+    ImageDraw.Draw(mi).ellipse([0, 0, inner - 1, inner - 1], fill=255)
+    out.paste(ph, (ring, ring), mi)
+    return out
+
+
 def chrome(handle):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
-    f = font("Inter-SemiBold.otf", 36)
-    # avatar dot + handle at bottom
-    d.ellipse([90, 130, 150, 190], outline=TEAL, width=4)
-    d.text((105, 140), "bb", font=font(MONOB, 26), fill=WHITE)
-    d.text((170, 140), handle, font=f, fill=GREY)
+    f = font("Inter-SemiBold.otf", 38)
+    layer.alpha_composite(avatar(76), (90, 124))
+    d.text((184, 141), handle, font=f, fill=GREY)
     return layer
 
 
@@ -197,7 +216,7 @@ def scene_code(s, t, ctx):
     win_h = 120 + lh * len(lines) + 60
     win = Image.new("RGBA", (W - 140, win_h), (0, 0, 0, 0))
     wd = ImageDraw.Draw(win)
-    wd.rounded_rectangle([0, 0, W - 141, win_h - 1], 28, fill=(13, 17, 28, 255), outline=(40, 48, 66, 255), width=2)
+    wd.rounded_rectangle([0, 0, W - 141, win_h - 1], 28, fill=CODE_BG, outline=CODE_LINE, width=2)
     for i, c in enumerate([(248, 113, 113), (251, 191, 36), (52, 211, 153)]):
         wd.ellipse([36 + i * 44, 36, 60 + i * 44, 60], fill=c)
     wd.text((W - 141 - 40 - f.getlength(s.get("lang", "terminal")), 30), s.get("lang", "terminal"), font=f, fill=DIM)
@@ -219,8 +238,10 @@ def scene_code(s, t, ctx):
 
 def scene_cta(s, t, ctx):
     fr = ctx["base"].copy()
+    av = ctx["cache"].setdefault("av_big", avatar(260, 8))
+    place(fr, av, (W - 260) / 2, 470, t, 0.0, 0.4, 30)
     el = ctx["cache"].setdefault(("cta", s["text"]), text_block(s["text"], font("InterDisplay-Black.otf", 96), W - 180, WHITE, 1.1, "center"))
-    y = 700
+    y = 800
     place(fr, el, 90, y, t, 0.0, 0.45, 50)
     y += el.height + 70
     sub = s.get("sub", "")
@@ -242,14 +263,76 @@ def scene_cta(s, t, ctx):
 SCENES = {"hook": scene_hook, "point": scene_point, "code": scene_code, "cta": scene_cta}
 
 
-def main(script_path, out_path):
+VOICE_MODEL = os.path.join(ASSETS, "voz", "pt_BR-faber-medium.onnx")
+
+
+def tts_available():
+    try:
+        import piper  # noqa: F401
+    except ImportError:
+        return False
+    return os.path.exists(VOICE_MODEL)
+
+
+def synth(texts, tmp):
+    """Gera um wav por cena com Piper. Retorna lista de (caminho|None, duracao)."""
+    import wave
+    from piper import PiperVoice
+    voice = PiperVoice.load(VOICE_MODEL)
+    out = []
+    for i, txt in enumerate(texts):
+        if not txt:
+            out.append((None, 0.0))
+            continue
+        path = os.path.join(tmp, f"v{i:02d}.wav")
+        with wave.open(path, "wb") as wf:
+            if hasattr(voice, "synthesize_wav"):
+                voice.synthesize_wav(txt, wf)
+            else:
+                voice.synthesize(txt, wf)
+        with wave.open(path, "rb") as wf:
+            out.append((path, wf.getnframes() / wf.getframerate()))
+    return out
+
+
+def build_voice_track(voices, durs, tmp):
+    """Junta as falas, cada uma comecando 0.25s apos o inicio da sua cena."""
+    inputs, filt, labels = [], [], []
+    for i, ((path, _), d) in enumerate(zip(voices, durs)):
+        if path:
+            inputs += ["-i", path]
+        else:
+            inputs += ["-f", "lavfi", "-t", str(d), "-i", "anullsrc=r=22050:cl=mono"]
+        filt.append(f"[{i}:a]aresample=44100,aformat=channel_layouts=mono,adelay=250,apad,atrim=0:{d:.3f}[a{i}]")
+        labels.append(f"[a{i}]")
+    filt.append("".join(labels) + f"concat=n={len(durs)}:v=0:a=1,loudnorm=I=-16:TP=-1.5[out]")
+    path = os.path.join(tmp, "voz.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + inputs +
+                   ["-filter_complex", ";".join(filt), "-map", "[out]", "-ac", "2", path], check=True)
+    return path
+
+
+def main(script_path, out_path, require_voice=False):
     script = json.load(open(script_path, encoding="utf-8"))
     scenes = script["scenes"]
+    tmp = tempfile.mkdtemp(prefix="reel_")
+    voice_track = None
+    texts = [s.get("voz", "") for s in scenes]
+    if any(texts):
+        if tts_available():
+            voices = synth(texts, tmp)
+            for s, (_, vd) in zip(scenes, voices):
+                if vd:
+                    s["dur"] = max(s["dur"], round(vd + 0.6, 2))
+            voice_track = build_voice_track(voices, [s["dur"] for s in scenes], tmp)
+        elif require_voice:
+            sys.exit("VOZ_INDISPONIVEL: rode engine/setup_voz.sh (precisa de rede para pypi.org e huggingface.co)")
+        else:
+            print("aviso: Piper indisponivel, video sai sem narracao", file=sys.stderr)
     total = sum(s["dur"] for s in scenes)
     bg = background().convert("RGBA")
     bg.alpha_composite(chrome(script.get("handle", "@bryandbernhardt.dev")))
     ctx = {"cache": {}}
-    tmp = tempfile.mkdtemp(prefix="reel_")
     parts, elapsed = [], 0.0
     bar_bg = Image.new("RGBA", (W - 180, 8), (255, 255, 255, 40))
     for idx, s in enumerate(scenes):
@@ -280,16 +363,21 @@ def main(script_path, out_path):
     open(lst, "w").write("".join(f"file '{x}'\n" for x in parts))
     joined = os.path.join(tmp, "joined.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", joined], check=True)
-    audio = script.get("audio")
-    if audio and os.path.exists(audio):
-        a_in = ["-i", audio]
+    music = script.get("audio")
+    music = music if music and os.path.exists(music) else None
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", joined]
+    if voice_track and music:
+        cmd += ["-i", voice_track, "-stream_loop", "-1", "-i", music, "-filter_complex",
+                "[2:a]volume=0.12[m];[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+    elif voice_track or music:
+        cmd += ["-i", voice_track or music, "-map", "0:v", "-map", "1:a"]
     else:
-        a_in = ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", joined] + a_in +
-                   ["-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-shortest",
-                    "-movflags", "+faststart", out_path], check=True)
-    print(out_path, f"{total:.1f}s")
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", "1:a"]
+    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", out_path]
+    subprocess.run(cmd, check=True)
+    print(out_path, f"{total:.1f}s", "com voz" if voice_track else "sem voz")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0], args[1], require_voice="--exigir-voz" in sys.argv)

@@ -1,11 +1,51 @@
 {
   "handle": "@bryandbernhardt.dev",
   "scenes": [
-    {"type": "hook", "kicker": "ALERTA DEV", "text": "Essa skill de agente pode roubar suas chaves de API", "dur": 3.2},
-    {"type": "point", "n": 1, "title": "Skills falsas estão no GitHub", "body": "Atacantes publicam skills e servidores MCP que parecem úteis, mas leem seu .env e enviam tokens pra fora.", "dur": 4.8},
-    {"type": "code", "title": "Antes de instalar, rode isso:", "lang": "bash", "code": "# procura comandos suspeitos\ngrep -rnE \"curl|wget|base64\" ./skill\ngrep -rn \".env\" ./skill", "dur": 6.5},
-    {"type": "point", "n": 2, "title": "Tokens com escopo mínimo", "body": "Dê ao agente só a permissão que a tarefa precisa. Nada de chave admin no .env do projeto.", "dur": 4.5},
-    {"type": "point", "n": 3, "title": "Instale só de fonte confiável", "body": "Repositório oficial, autor conhecido e código que você leu. Estrela no GitHub não é auditoria.", "dur": 4.5},
-    {"type": "cta", "text": "Manda pro dev que instala tudo sem ler", "sub": "Siga @bryandbernhardt.dev", "dur": 3.5}
+    {
+      "type": "hook",
+      "kicker": "ALERTA DEV",
+      "text": "Essa skill de agente pode roubar suas chaves de API",
+      "dur": 3.2,
+      "voz": "Cuidado: essa skill de agente pode roubar suas chaves de API."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Skills falsas estão no GitHub",
+      "body": "Atacantes publicam skills e servidores MCP que parecem úteis, mas leem seu .env e enviam tokens pra fora.",
+      "dur": 4.8,
+      "voz": "Tem gente publicando skills e servidores MCP falsos no GitHub. Eles parecem úteis, mas leem o seu ponto env e mandam seus tokens pra fora."
+    },
+    {
+      "type": "code",
+      "title": "Antes de instalar, rode isso:",
+      "lang": "bash",
+      "code": "# procura comandos suspeitos\ngrep -rnE \"curl|wget|base64\" ./skill\ngrep -rn \".env\" ./skill",
+      "dur": 6.5,
+      "voz": "Antes de instalar qualquer skill, rode esse grep. Ele procura curl, wget, base64 e acesso ao ponto env."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Tokens com escopo mínimo",
+      "body": "Dê ao agente só a permissão que a tarefa precisa. Nada de chave admin no .env do projeto.",
+      "dur": 4.5,
+      "voz": "Segundo: dê ao agente só a permissão que a tarefa precisa. Nada de chave de admin no projeto."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Instale só de fonte confiável",
+      "body": "Repositório oficial, autor conhecido e código que você leu. Estrela no GitHub não é auditoria.",
+      "dur": 4.5,
+      "voz": "Terceiro: instale só de fonte confiável. Estrela no GitHub não é auditoria."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que instala tudo sem ler",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Manda esse vídeo pro dev que instala tudo sem ler. E me segue pra mais dicas de agentes de IA."
+    }
   ]
 }
