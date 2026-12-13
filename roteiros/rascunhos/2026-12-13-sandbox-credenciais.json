@@ -1,0 +1,51 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "CHECA AGORA",
+      "text": "Seu agente de IA lê sua chave SSH?",
+      "dur": 3.0,
+      "voz": "Seu agente de IA pode ler sua chave SSH e sua credencial da AWS. Dá pra fechar isso em três passos."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Atualiza o Claude Code",
+      "body": "Desde a v2.1.341, de 9/12, comandos no sandbox não leem mais ~/.ssh, ~/.aws, ~/.gnupg e outras credenciais por padrão.",
+      "dur": 5.0,
+      "voz": "Primeiro: atualiza. Desde a versão dois ponto um ponto trezentos e quarenta e um, os comandos no sandbox não enxergam mais suas chaves SSH nem a pasta da AWS."
+    },
+    {
+      "type": "code",
+      "title": "2. Liga o sandbox (vem desligado)",
+      "lang": "bash",
+      "code": "# Debian/Ubuntu/WSL2: instala antes\nsudo apt-get install bubblewrap socat\n\n# reinicia e, no Claude Code:\n/sandbox",
+      "dur": 6.0,
+      "voz": "Segundo: o sandbox vem desligado. No Linux ou no WSL, instala bubblewrap e socat, reinicia o Claude Code e roda barra sandbox."
+    },
+    {
+      "type": "code",
+      "title": "3. Bloqueia a ferramenta Read",
+      "lang": "~/.claude/settings.json",
+      "code": "{\n  \"permissions\": {\n    \"deny\": [\"Read(~/.ssh/**)\",\n             \"Read(~/.aws/**)\"]\n  }\n}",
+      "dur": 6.5,
+      "voz": "Terceiro: a ferramenta Read roda fora do sandbox e ainda lê essas pastas. Junta essa regra deny às configurações que você já tem, sem apagar nada."
+    },
+    {
+      "type": "point",
+      "title": "Checklist: tira print",
+      "body": "1. Versão 2.1.341 ou mais nova\n2. /sandbox ligado\n3. Deny no Read\n4. Nenhum token exportado no shell\n5. Isolamento real: contêiner ou VM",
+      "dur": 6.5,
+      "voz": "Tira print desse checklist. E lembra: o sandbox não é fronteira de segurança, então isolamento de verdade é contêiner ou VM."
+    },
+    {
+      "type": "cta",
+      "text": "Salva pra configurar hoje",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Salva esse vídeo pra configurar ainda hoje. E me segue pra mais dicas de agentes de IA."
+    }
+  ],
+  "legenda": "Claude Code sandbox: seu agente de IA consegue ler sua chave SSH? 🔐\n\nDesde 9/12, o Claude Code 2.1.341 esconde por padrão ~/.ssh, ~/.aws, ~/.config/gcloud, ~/.gnupg e outras credenciais dos comandos que roda no sandbox (changelog oficial e documentação Bash sandboxing reference). Só que o sandbox vem desligado, e a própria documentação (Bash sandboxing reference) avisa: a ferramenta Read, os hooks e os servidores MCP locais rodam fora dele e continuam lendo esses arquivos. E credenciais como ~/.npmrc, ~/.kube/config e variáveis tipo GITHUB_TOKEN não entram na lista.\n\nPasso a passo pra proteger credenciais da AWS e sua chave SSH do agente de IA:\n\n1⃣ Atualiza: claude --version precisa mostrar 2.1.341 ou mais nova\n2⃣ Liga o sandbox: no Debian/Ubuntu (Linux ou WSL2), sudo apt-get install bubblewrap socat e reinicia o Claude Code; depois roda /sandbox e escolhe um modo (vale só para aquele projeto)\n3⃣ Bloqueia a Read no ~/.claude/settings.json com uma regra deny: Read(~/.ssh/**) e Read(~/.aws/**). Junta essa regra ao que já existe no arquivo, sem colar por cima\n4⃣ Não exporta tokens no shell em que o agente roda\n5⃣ Se um comando legítimo quebrar, libera só aquele caminho em sandbox.filesystem.allowRead, sem desligar tudo\n\nImportante: segundo a documentação oficial (Bash sandboxing overview), o sandbox não é uma fronteira de segurança. Pra isolar de verdade, roda o agente num contêiner ou numa VM. Segurança de agentes de IA é camada sobre camada.\n\nVocê já tinha ligado o /sandbox no seu Claude Code ou descobriu agora que ele vinha desligado? Conta aqui nos comentários.\n\nSalva esse post pra configurar depois e segue @bryandbernhardt.dev pra mais conteúdo sobre agentes de IA e programação.\n\n#programacao #agentesdeia #claudecode #segurancadainformacao #devsecops"
+}
