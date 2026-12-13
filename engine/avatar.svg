@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#151B2B"/><stop offset="1" stop-color="#07090F"/>
+    </radialGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg)"/>
+  <circle cx="540" cy="540" r="470" fill="none" stroke="url(#acc)" stroke-width="14" opacity="0.9"/>
+  <text x="470" y="640" text-anchor="middle" font-family="DejaVu Sans Mono" font-weight="bold" font-size="300" fill="#F1F5F9" letter-spacing="-10">bb</text>
+  <rect x="672" y="420" width="110" height="230" rx="10" fill="url(#acc)"/>
+  <text x="540" y="790" text-anchor="middle" font-family="DejaVu Sans Mono" font-size="56" fill="#94A3B8">.dev</text>
+</svg>

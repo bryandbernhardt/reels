@@ -1,0 +1,11 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {"type": "hook", "kicker": "ALERTA DEV", "text": "Essa skill de agente pode roubar suas chaves de API", "dur": 3.2},
+    {"type": "point", "n": 1, "title": "Skills falsas estão no GitHub", "body": "Atacantes publicam skills e servidores MCP que parecem úteis, mas leem seu .env e enviam tokens pra fora.", "dur": 4.8},
+    {"type": "code", "title": "Antes de instalar, rode isso:", "lang": "bash", "code": "# procura comandos suspeitos\ngrep -rnE \"curl|wget|base64\" ./skill\ngrep -rn \".env\" ./skill", "dur": 6.5},
+    {"type": "point", "n": 2, "title": "Tokens com escopo mínimo", "body": "Dê ao agente só a permissão que a tarefa precisa. Nada de chave admin no .env do projeto.", "dur": 4.5},
+    {"type": "point", "n": 3, "title": "Instale só de fonte confiável", "body": "Repositório oficial, autor conhecido e código que você leu. Estrela no GitHub não é auditoria.", "dur": 4.5},
+    {"type": "cta", "text": "Manda pro dev que instala tudo sem ler", "sub": "Siga @bryandbernhardt.dev", "dur": 3.5}
+  ]
+}
