@@ -1,4 +1,4 @@
-Falha no passo 3 (bash engine/setup_voz.sh) em 2026-12-13 01:11 UTC:
+Falha no passo 3 (bash engine/setup_voz.sh) em 2026-12-13 01:12 UTC:
 
 O pip instalou o piper-tts normalmente (pypi.org liberado).
 O download da voz falhou:
