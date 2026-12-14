@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA MCP",
+      "text": "O servidor MCP de Git agora confia no seu repo",
+      "dur": 3.2,
+      "voz": "Se você usa o servidor MCP oficial de Git no seu agente, presta atenção: agora ele confia no repositório que você abre."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Mudou o modelo de confiança",
+      "body": "Desde a versão 2026.12.11, a config do repositório passou a ser tratada como confiável. Repo de terceiro pode fazer o git executar programas.",
+      "dur": 5.0,
+      "voz": "Não é um bug novo, é a regra que mudou. Um clone de terceiro ou um zip baixado pode usar a config do ponto git pra rodar programas."
+    },
+    {
+      "type": "code",
+      "title": "Antes de abrir repo de terceiro:",
+      "lang": "bash",
+      "code": "# config local e de onde ela vem\ngit config --local --list --show-origin\n# hooks escondidos no repo\nls -la .git/hooks",
+      "dur": 6.5,
+      "voz": "Antes de deixar o agente mexer num repo de terceiro, olhe a config local e os hooks. Desconfie de chaves como gpg program e core hooks path."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Aponte só para repos confiáveis",
+      "body": "Use o --repository só com repos seus ou já revisados. Código desconhecido? Abra numa VM ou container descartável, sem suas credenciais.",
+      "dur": 4.8,
+      "voz": "Outra coisa: o servidor só deve enxergar repositório que você conhece. O resto vai pra uma máquina descartável, longe das suas chaves."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Fixe a versão do servidor",
+      "body": "Nada de uvx sem versão: use mcp-server-git==2026.12.11. E não junte com servidor de filesystem que escreve no .git.",
+      "dur": 4.8,
+      "voz": "E mais: fixe a versão do servidor em vez de pegar sempre a última. E não junte, no mesmo agente, um servidor de arquivos que consegue escrever no ponto git."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que abre qualquer repo no agente",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Manda esse vídeo pro dev que abre qualquer repo no agente. E me segue pra mais dicas de agentes de IA."
+    }
+  ],
+  "legenda": "⚠️ Se você usa o servidor MCP oficial de Git no seu agente de IA, a regra do jogo mudou.\n\nO mcp-server-git agora trata o conteúdo e a configuração do repositório como confiáveis. Na prática: um repositório malicioso (clone de terceiro, .zip baixado, pasta compartilhada) pode usar o git config pra fazer o git executar programas. Não é ataque novo: é mudança de threat model.\n\nO que aconteceu:\n• Em 05/12, o repo oficial modelcontextprotocol/servers lançou a v2.7.0 corrigindo 32 advisories de segurança em 5 servidores de referência; os 5 críticos são todos do mcp-server-git. Exemplo: git_merge e git_branch executavam o programa definido em gpg.program no .git/config (GitHub Security Advisory GHSA-3r4g-w7c3-fqrx, injeção de comando, sem CVE).\n• Em 07/12, a issue #5839 no GitHub propôs tratar o repositório como confiável, usando o safe.directory do próprio Git como fronteira. Repo que faz o git rodar programa ficou fora do escopo de segurança.\n• Segundo o PyPI, a versão 2026.12.11 saiu em 11/12. Pela própria issue, ataques via argumentos das ferramentas, injeção de opções e vazamento de credenciais continuam sendo tratados como vulnerabilidade.\n\nO que fazer agora:\n1⃣ Antes de deixar o agente mexer num repo de terceiro (untrusted repo), rode git config --local --list --show-origin e ls -la .git/hooks. Desconfie de gpg.program, core.fsmonitor, core.hooksPath e core.sshCommand.\n2⃣ Aponte o --repository só para repos seus ou já revisados. Repo desconhecido (o hostile repository) só em VM ou container descartável, sem suas credenciais.\n3⃣ Fixe a versão do servidor (nada de uvx sem versão) e não combine, no mesmo agente, um servidor de filesystem que escreve no .git com o servidor de git.\n\nBônus: a imagem Docker oficial define safe.directory '*'. Monte só repos revisados, em modo somente leitura.\n\nSegurança MCP também é supply chain security: acompanhe os GHSA, não só CVEs.\n\nVocê já deixou o Claude Code ou outro agente abrir um repo que você nem leu? Conta aqui nos comentários.\n\nSalva esse post pra conferir antes do próximo clone e segue @bryandbernhardt.dev pra mais sobre agentes de IA e Model Context Protocol.\n\n#programacao #agentesdeia #mcp #cibersegurança #claudecode"
+}
