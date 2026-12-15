@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "CLAUDE CODE MUDOU",
+      "text": "Seu agente de IA pode apagar sua home?",
+      "dur": 5.3,
+      "voz": "O Claude Code mudou a regra do erre eme. Veja o que fazer."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O que mudou na 2.1.347",
+      "body": "rm na sua home, no disco inteiro ou em pasta de sistema agora é recusado, até dentro de script.",
+      "dur": 4.9,
+      "voz": "Agora ele recusa erre eme na home ou em pasta de sistema."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "xargs rm não é mais liberado",
+      "body": "Bash(rm *) deixou de cobrir o rm executado pelo xargs. Agora pede confirmação, e no claude -p é recusado.",
+      "dur": 10.9,
+      "voz": "E liberar o erre eme numa regra não vale mais quando quem roda é o xargs. Agora ele pede confirmação, e no modo não interativo é recusado."
+    },
+    {
+      "type": "code",
+      "title": "~/.claude/settings.json",
+      "lang": "json",
+      "code": "{\n  \"permissions\": {\n    \"deny\": [\"Bash(rm -rf *)\"],\n    \"ask\": [\"Bash(rm *)\"]\n  }\n}",
+      "dur": 7.3,
+      "voz": "Atualize, confira a versão e coloque isso no settings do Claude Code. O bloqueio vence qualquer liberação."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Regra não é fronteira",
+      "body": "Bash(rm *) não pega /bin/rm nem bash -c. Use o sandbox, que limita o disco no nível do sistema, e faça commit antes.",
+      "dur": 5.7,
+      "voz": "Regra não é fronteira de segurança. Use o sandbox e faça commit antes."
+    },
+    {
+      "type": "cta",
+      "text": "Salva pra configurar hoje",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 2.9,
+      "voz": "Salva pra configurar e me segue."
+    }
+  ],
+  "legenda": "O seu agente de IA pode apagar a sua home? ⚠️\n\nO Claude Code 2.1.347 saiu em 14/12/2026 e mexeu justamente nisso. Segundo o Changelog oficial do Claude Code, ele agora se recusa a rodar rm na sua pasta home, no disco inteiro ou numa pasta de sistema de primeiro nível no macOS, Linux e WSL, mesmo dentro de um script. A proteção não vale em self-hosted runners nem com pasta de configuração temporária.\n\nTem também uma breaking change de permissões do Claude Code: regras allow como Bash(rm *) deixaram de cobrir o xargs rm. Agora o comando pede confirmação e, no modo claude -p, é recusado. Se a sua automação faz find | xargs rm, revise hoje.\n\nE o risco é real: o Tom's Hardware relatou em agosto o caso de um dev que teve cerca de 700 GB da home apagados por um agente de IA enquanto testava um script de limpeza; a maior parte foi recuperada com git e logs, mas ele não tinha backup diário.\n\nO que fazer agora:\n1⃣ Rode claude update e confira com claude --version (2.1.347 ou maior)\n2⃣ No ~/.claude/settings.json, coloque deny em Bash(rm -rf *) e ask em Bash(rm *). Deny vence allow em qualquer escopo\n3⃣ Lembre que regra de Bash não é fronteira de segurança: ela não pega /bin/rm nem bash -c. Ative o sandbox do Claude Code, que limita o disco no nível do sistema, e faça commit e backup antes de soltar o agente\n\nSegurança em agentes de IA é camada sobre camada, e nenhuma delas é total sozinha.\n\nVocê já viu um agente tentar rodar rm -rf no seu projeto? 👇\n\n💾 Salva pra configurar suas permissões\n➡️ Segue @bryandbernhardt.dev pra mais sobre agentes de IA e código\n\n#programacao #agentesdeia #claudecode #linux #segurancadainformacao"
+}
