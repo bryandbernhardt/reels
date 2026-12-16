@@ -1,0 +1,52 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "BREAKING CHANGE",
+      "text": "Seu pipeline com Codex pode ter quebrado",
+      "dur": 3.2,
+      "voz": "Usa o Codex em script ou no CI? Seu pipeline pode ter quebrado."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Dois comandos foram removidos",
+      "body": "Na versão 0.175.0, de 9 de dezembro, o Codex CLI removeu codex cloud e codex apply. Scripts que usam esses comandos falham.",
+      "dur": 5.0,
+      "voz": "No dia nove, a versão zero ponto cento e setenta e cinco removeu codex cloud e codex apply."
+    },
+    {
+      "type": "code",
+      "title": "Ache e troque assim:",
+      "lang": "bash",
+      "code": "# acha os comandos removidos\ngrep -rnE \"codex (cloud|apply)\" .\n# substituto oficial:\ncodex exec --cloud \"sua tarefa\"",
+      "dur": 7.0,
+      "voz": "Acha os usos com esse grep e troca por codex exec traço traço cloud."
+    },
+    {
+      "type": "code",
+      "title": "No CI, fixe a versão:",
+      "lang": "bash",
+      "code": "# confere a versão local\ncodex --version\n# instala versão fixa no CI\nnpm i -g @openai/codex@0.178.0",
+      "dur": 6.5,
+      "voz": "No CI, fixa a versão em vez de instalar sempre a última."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Atualize lendo o changelog",
+      "body": "Versão fixa, você sobe quando quiser. A 0.178.0 ainda reforça o sandbox no Linux e macOS, protegendo metadados do workspace.",
+      "dur": 5.0,
+      "voz": "Aí você atualiza no seu tempo, lendo o changelog. A cento e setenta e oito ainda reforça o sandbox."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que cuida do CI",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Manda pro dev que cuida do CI e me segue pra mais."
+    }
+  ],
+  "legenda": "⚠️ O Codex CLI removeu dois comandos, e seu script pode ter quebrado sem você perceber.\n\nSegundo o changelog oficial do Codex, a versão 0.175.0, lançada em 9 de dezembro de 2026, removeu os comandos legados codex cloud e codex apply. O substituto para execuções não interativas na nuvem é o codex exec --cloud, que, ainda segundo o changelog, também retoma threads Cloud existentes e transmite o resultado em JSON.\n\nE na 0.178.0, de 15 de dezembro, os sandboxes de Linux e macOS passaram a manter os metadados protegidos do workspace como somente leitura quando há pastas graváveis sobrepostas.\n\nO que fazer agora:\n1⃣ Rode codex --version. Se for 0.175 ou mais nova, codex cloud e codex apply já não existem.\n2⃣ Procure os comandos removidos com grep -rnE \"codex (cloud|apply)\" . e troque por codex exec --cloud.\n3⃣ Fixe a versão do Codex no CI e atualize só depois de ler o changelog. Breaking change não deveria derrubar pipeline de surpresa.\n\nQuem usa o OpenAI Codex como agente de IA no terminal ou automatiza o Codex no CI precisa conferir isso antes do próximo deploy.\n\nE aí, você fixa a versão das ferramentas de IA no seu CI ou instala sempre a mais recente? Conta nos comentários.\n\nSalva esse post pra revisar seus scripts depois e segue @bryandbernhardt.dev pra mais conteúdo sobre programação e agentes de IA.\n\n#programacao #agentesdeia #openai #codex"
+}
