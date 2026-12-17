@@ -1,0 +1,60 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA VITE",
+      "text": "Seu dev server pode estar vazando suas chaves de IA",
+      "dur": 3.2,
+      "voz": "Roda o Vite com traço traço host? Suas credenciais do Claude Code podem estar vazando."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Falha crítica já explorada",
+      "body": "CVE-2026-140097, nota 9.1. Uma requisição GET sem autenticação lê arquivos e executa código no dev server exposto com --host.",
+      "dur": 5.0,
+      "voz": "A falha tem nota nove ponto um e já está sendo explorada. O risco é o dev server aberto na rede."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "O alvo: seus agentes de IA",
+      "body": "Os implantes levam credenciais do Claude Code, Codex e Gemini CLI, além de chaves SSH, arquivos .env e tokens de nuvem.",
+      "dur": 5.0,
+      "voz": "O alvo são os logins dos seus agentes de IA, e ainda levam chave SSH e ponto env."
+    },
+    {
+      "type": "code",
+      "title": "Confira a versão agora:",
+      "lang": "bash",
+      "code": "# qual versão você usa?\nnpm ls vite rolldown --all\n# ok: 6.4.6, 7.3.8, 8.1.7, 8.2.6, 8.3.7\nnpm i -D vite@^7.3.8  # use sua linha",
+      "dur": 6.5,
+      "voz": "Atualize na sua linha. Na oito ponto dois, use a oito ponto dois ponto seis."
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Tire o --host do script",
+      "body": "Sem --host ou server.host, o Vite escuta só no localhost, fora do alcance da falha. No Docker, publique a porta com -p 127.0.0.1:5173:5173.",
+      "dur": 4.8,
+      "voz": "Tire o traço traço host do script. No Docker, publique a porta só no localhost."
+    },
+    {
+      "type": "point",
+      "n": 4,
+      "title": "Ficou exposto? Troque tudo",
+      "body": "Faça logout e login no Claude Code, Codex e Gemini CLI, revogue chaves de API, troque tokens e confira o authorized_keys.",
+      "dur": 5.0,
+      "voz": "Se ficou exposto, revogue as sessões dos agentes e troque chaves e tokens."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que roda Vite com --host",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.5,
+      "voz": "Manda pra quem roda Vite exposto, e me segue."
+    }
+  ],
+  "legenda": "🚨 Seu dev server do Vite pode estar entregando as chaves do seu agente de IA.\n\nA falha no Vite CVE-2026-140097 tem nota 9.1 e já está sendo explorada. Segundo o The Hacker News, os implantes procuram as credenciais do Claude Code, do Codex e do Gemini CLI. De acordo com a Help Net Security, os atacantes também levam chaves SSH, arquivos .env e credenciais de AWS, GCP e Kubernetes, e a CISA colocou a falha no catálogo KEV em 11/12.\n\nSó corre risco quem deixa o dev server exposto na rede, com Vite --host ou server.host. Build de produção servido como arquivo estático fica de fora, e nos testes da StepSecurity o vite preview não foi afetado. Mas um dev server exposto na rede do coworking ou num container com a porta aberta já basta.\n\nO que fazer agora:\n1⃣ Confira a versão com npm ls vite rolldown --all e atualize para a versão corrigida da sua linha: 6.4.6, 7.3.8, 8.1.7, 8.2.6 ou 8.3.7. A StepSecurity alerta que a 8.2.5 citada no advisory nunca saiu no npm. Quem está no Vite 4, 5 ou 8.0 precisa migrar de linha.\n2⃣ Tire o --host do script dev. No Docker, publique a porta só no localhost: -p 127.0.0.1:5173:5173.\n3⃣ Se ficou exposto, trate como chave de API vazada: faça logout e login nos agentes, revogue as chaves nos painéis da Anthropic, OpenAI e Google, troque os tokens do GitHub e da nuvem e confira o ~/.ssh/authorized_keys.\n\nSegurança de agentes de IA começa no seu ambiente de dev. E essa vulnerabilidade do Vite está no catálogo KEV da CISA, então não deixe para depois.\n\nVocê costuma rodar o Vite com --host? Conta aqui nos comentários.\n\nSalva esse post para conferir seus projetos e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #segurancadainformacao #vitejs #claudecode #agentesdeia"
+}
