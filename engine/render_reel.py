@@ -14,6 +14,7 @@ Script format:
     {"type": "hook",  "kicker": "ALERTA DEV", "text": "Frase de gancho", "dur": 3.0},
     {"type": "point", "n": 1, "title": "Titulo", "body": "Explicacao curta", "dur": 4.0},
     {"type": "code",  "title": "Rode isso:", "code": "linha 1\\nlinha 2", "dur": 6.0},
+    {"type": "terminal", "title": "Opcional", "code": "$ npm ls vite\\nvite@7.3.7\\n!vulneravel\\n$ npm i -D vite@latest\\n+atualizado", "dur": 6.0},
     {"type": "cta",   "text": "Salva esse video", "sub": "Siga @bryandbernhardt.dev", "dur": 3.0}
   ]
 }
@@ -236,6 +237,67 @@ def scene_code(s, t, ctx):
     return fr
 
 
+def scene_terminal(s, t, ctx):
+    """Terminal animado: linhas que comecam com "$ " sao comandos (digitados caractere a caractere);
+    as demais sao saida e aparecem logo depois do comando. Prefixo "!" = saida em vermelho (problema),
+    "+" = saida em verde (ok). Ate 8 linhas de ate 38 caracteres. Campo "title" opcional."""
+    fr = ctx["base"].copy()
+    y0 = 470
+    title = s.get("title")
+    if title:
+        ti = ctx["cache"].setdefault(("tt", title), text_block(title, font("InterDisplay-Bold.otf", 76), W - 180, WHITE, 1.1))
+        place(fr, ti, 90, y0, t, 0.0, 0.4)
+        y0 += ti.height + 50
+    lines = s["code"].split("\n")
+    maxlen = max(len(l.lstrip("!+")) for l in lines)
+    fs = int(min(56, (W - 100 - 100) / (0.61 * max(1, maxlen))))
+    f, fb = font(MONO, fs), font(MONOB, fs)
+    lh = int(fs * 1.75)
+    win_h = 120 + lh * len(lines) + 70
+    win = Image.new("RGBA", (W - 100, win_h), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(win)
+    wd.rounded_rectangle([0, 0, W - 101, win_h - 1], 28, fill=CODE_BG, outline=CODE_LINE, width=2)
+    for i, c in enumerate([(248, 113, 113), (251, 191, 36), (52, 211, 153)]):
+        wd.ellipse([36 + i * 44, 36, 60 + i * 44, 60], fill=c)
+    wd.text((W - 101 - 40 - f.getlength("terminal"), 30), "terminal", font=f, fill=DIM)
+    # linha do tempo: (inicio, duracao) de cada linha, em segundos "virtuais"
+    cps, cur, tl = 16.0, 0.0, []
+    for ln in lines:
+        if ln.startswith("$ "):
+            d = len(ln) / cps
+            tl.append((cur, d)); cur += d + 0.35
+        else:
+            tl.append((cur, 0.0)); cur += 0.25
+    avail = max(1.0, s["dur"] * 0.8 - 0.5)
+    k = max(1.0, cur / avail)
+    tt = max(0.0, (t - 0.5)) * k
+    last_vis, typing = -1, False
+    for i, (ln, (st, d)) in enumerate(zip(lines, tl)):
+        if tt < st:
+            break
+        y = 110 + i * lh
+        if ln.startswith("$ "):
+            frac = 1.0 if d == 0 else min(1.0, (tt - st) / d)
+            n = int(len(ln) * frac)
+            wd.text((44, y), "$ ", font=fb, fill=TEAL)
+            wd.text((44 + fb.getlength("$ "), y), ln[2:n], font=f, fill=WHITE)
+            typing = frac < 1.0
+            endx = 44 + fb.getlength("$ ") + f.getlength(ln[2:n])
+        else:
+            col, txt = GREY, ln
+            if ln.startswith("!"): col, txt = (248, 113, 113), ln[1:]
+            elif ln.startswith("+"): col, txt = (52, 211, 153), ln[1:]
+            wd.text((44, y), txt, font=fb if col != GREY else f, fill=col)
+            typing = False
+            endx = 44 + f.getlength(txt)
+        last_vis = i
+    if last_vis >= 0 and (typing or int(t * 2) % 2 == 0):
+        cy = 110 + last_vis * lh
+        wd.rectangle([endx + 6, cy + 4, endx + 6 + fs * 0.55, cy + fs + 6], fill=TEAL)
+    place(fr, win, 50, y0, t, 0.15, 0.4)
+    return fr
+
+
 def scene_cta(s, t, ctx):
     fr = ctx["base"].copy()
     av = ctx["cache"].setdefault("av_big", avatar(260, 8))
@@ -260,7 +322,7 @@ def scene_cta(s, t, ctx):
     return fr
 
 
-SCENES = {"hook": scene_hook, "point": scene_point, "code": scene_code, "cta": scene_cta}
+SCENES = {"hook": scene_hook, "point": scene_point, "code": scene_code, "terminal": scene_terminal, "cta": scene_cta}
 
 
 VOICE_MODEL = os.path.join(ASSETS, "voz", "pt_BR-faber-medium.onnx")
