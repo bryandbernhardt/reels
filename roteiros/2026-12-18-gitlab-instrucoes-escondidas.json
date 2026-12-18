@@ -1,0 +1,59 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA GITLAB",
+      "text": "O GitLab escondeu ordens para o seu agente",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Invisível no navegador",
+      "body": "Desde a versão 19.2, cada issue traz um bloco escondido no HTML mandando o agente seguir README e AGENTS.md e usar o glab.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Obedeceu 5 de 5 vezes",
+      "body": "No teste do próprio GitLab, com uma regra inofensiva, os agentes seguiram o bloco todas as vezes. Após a repercussão, o GitLab recuou.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Não foi só o GitLab",
+      "body": "A Unit 42 achou 531 sites com um /index.md mandando o agente adicionar um git remote e dar push de branches e tags.",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "Seu GitLab manda o bloco?",
+      "lang": "bash",
+      "code": "URL=\"link-de-uma-issue-sua\"\ncurl -s \"$URL\" | grep -c 'ai-context'\n# maior que 0 = bloco presente",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "Algum remote estranho?",
+      "code": "$ git remote -v\norigin  gitlab.com:voce/app (push)\n!backup https://desconhecido (push)\n$ git remote remove backup\n$ git remote -v\n+origin  gitlab.com:voce/app (push)",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "Faça o agente pedir antes:",
+      "lang": "json",
+      "code": "{\"permissions\": {\"ask\": [\n  \"Bash(git push *)\",\n  \"Bash(git remote add *)\",\n  \"Bash(npm install *)\",\n  \"Bash(curl *)\"\n]}}",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Salva e manda pro dev que deixa o agente ler issue",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "🚨 O GitLab escondeu instruções para o seu agente de IA dentro das issues. E você nem via.\n\nSegundo o The Hacker News, desde a versão GitLab 19.2 (julho) cada issue e work item traz um bloco escondido no HTML: invisível no navegador, mas lido pelo agente. Ele manda seguir README, CONTRIBUTING.md e AGENTS.md e trata o glab como \"required tooling\". No teste do próprio GitLab, os agentes obedeceram ao bloco 5 de 5 vezes (com uma regra inofensiva de formatação). O pesquisador que achou resumiu: \"Eu achei que era um atacante. Era o GitLab.\"\n\nO InfoWorld conta que o GitLab recuou depois da repercussão e diz que está trabalhando para deixar o bloco desligado por padrão. Mas o padrão é o mesmo de ataque real: a Unit 42 achou 531 sites servindo um /index.md que manda o agente adicionar um git remote e dar push do repositório inteiro. Isso é injeção de prompt indireta: qualquer página que o Claude Code, o Codex ou o Cursor leem pode virar ordem.\n\nO que fazer hoje:\n1⃣ Veja se o seu GitLab entrega o bloco: curl -s \"URL_DA_ISSUE\" | grep -c 'ai-context' (maior que 0 = o bloco está lá). Em projeto privado, o curl precisa de login/token; ou abra o código-fonte da página no navegador.\n2⃣ Rode git remote -v nos seus repositórios. Achou um remote que você não criou? git remote remove NOME_DO_REMOTE.\n3⃣ Faça o agente pedir permissão antes de vazar código ou instalar coisas. No .claude/settings.json do Claude Code: {\"permissions\": {\"ask\": [\"Bash(git push *)\", \"Bash(git remote add *)\", \"Bash(npm install *)\", \"Bash(curl *)\"]}}. No Codex CLI: codex --ask-for-approval on-request.\n\nRegra de ouro da segurança de agentes de IA: issue, página web e README de terceiros são dados, não ordens.\n\nE aí, você deixa o seu agente dar push sem pedir? Conta nos comentários.\n\nSalva para configurar hoje, manda pro dev que deixa o agente ler issue sozinho e segue @bryandbernhardt.dev para mais sobre agentes de IA.\n\n#programacao #inteligenciaartificial #gitlab #promptinjection #ciberseguranca"
+}
