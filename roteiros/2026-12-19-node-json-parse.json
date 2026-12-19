@@ -1,0 +1,35 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA NODE 26",
+      "text": "Um JSON malformado pode derrubar seu servidor",
+      "dur": 3.0,
+      "voz": "Um JSON malformado pode derrubar seu servidor Node vinte e seis."
+    },
+    {
+      "type": "terminal",
+      "title": "Você está afetado?",
+      "code": "$ node -v\nv26.15.0\n!vulnerável: CVE-2026-143945\n$ nvm install 26.15.1\n+Now using node v26.15.1\n$ node -v\n+v26.15.1",
+      "dur": 7.5,
+      "voz": "Deu vinte e seis quinze zero? Atualiza já pra vinte e seis quinze um."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "npm update não resolve",
+      "body": "A falha está no V8, dentro do runtime. Try/catch não salva. Node 22 e 24 estão fora.",
+      "dur": 4.5,
+      "voz": "Ene pê eme update não adianta: a falha está no próprio runtime."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que roda Node 26 em produção",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pro dev que roda Node vinte e seis, e me segue."
+    }
+  ],
+  "legenda": "🚨 Um JSON malformado pode derrubar sua API em Node.js 26. E npm update não resolve.\n\nSegundo o blog oficial de vulnerabilidades do Node.js, a CVE-2026-143945 é uma corrupção de memória no JSON.parse do V8 14.6, que vem dentro do Node 26. Um atacante remoto, sem autenticação, que consiga enviar JSON para a sua aplicação pode derrubar o processo. A execução remota de código (RCE) foi demonstrada num cenário específico: o binário exato 26.15.0, um endpoint que devolve o JSON recebido e nenhum proxy reverso na frente.\n\nSegundo a Socket, a falha tem nota CVSS 9.8 e é um use-after-free no V8. A Socket lembra ainda que quem usa Express também está exposto: o express.json() faz parse de todo corpo de requisição. Curiosidade para quem acompanha agentes de IA: o crédito pelo relato da falha vai a Tyler Nighswander, em colaboração com o Claude e a Anthropic Research.\n\nO que fazer agora:\n1⃣ Rode node -v. Se aparecer v26 abaixo de v26.15.1, você está afetado. Node 22 e 24 estão fora: segundo a HeroDevs, o código vulnerável não existe nas versões antigas do V8.\n2⃣ Atualize: com nvm, é nvm install 26.15.1. No Docker, fixe a imagem em node:26.15.1 (ou superior), reconstrua com docker build --pull e reinicie os serviços.\n3⃣ Não confie em atalhos: npm update e npm audit fix não corrigem, porque a falha está no runtime, e try/catch no SyntaxError não salva, porque a memória já foi corrompida. Não há workaround: atualizar o Node.js é a única correção.\n\nVocê já atualizou o Node 26 em produção ou ainda está na 26.15.0? Conta aqui nos comentários.\n\nSalva para checar seus serviços, manda para o colega que cuida do deploy e segue @bryandbernhardt.dev para mais segurança e agentes de IA.\n\n#programacao #nodejs #javascript #segurancadainformacao"
+}
