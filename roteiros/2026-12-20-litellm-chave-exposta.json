@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "AGENTES NO LITELLM?",
+      "text": "Falha 9.9 no LiteLLM entrega sua chave de API",
+      "dur": 3.0,
+      "voz": "Usa esse proxy nos agentes? Uma falha nove ponto nove entrega sua chave."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Qualquer chave virtual basta",
+      "body": "Um header Content-Type com maiúsculas misturadas desvia a requisição e captura sua chave da OpenAI ou Anthropic.",
+      "dur": 4.0,
+      "voz": "Basta uma chave virtual válida pra desviar a chamada."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "A 1.114.0 não corrige",
+      "body": "Corrigidas: 1.108.33, 1.112.9, 1.113.7 e 1.114.1. Depois, troque a master key e as chaves dos provedores.",
+      "dur": 4.0,
+      "voz": "Um ponto cento e catorze ponto zero? Ainda vulnerável."
+    },
+    {
+      "type": "code",
+      "title": "Confira e corrija agora:",
+      "lang": "bash",
+      "code": "# qual versão roda no proxy?\npip show litellm | grep -i '^version'\n# corrija (LTS: ==1.108.33)\npip install -U \"litellm[proxy]>=1.114.1\"",
+      "dur": 5.0,
+      "voz": "No Docker, confere dentro do container também."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que cuida do LiteLLM do time",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 2.5,
+      "voz": "Manda pra quem cuida do proxy do time."
+    }
+  ],
+  "legenda": "🚨 LiteLLM: uma falha nota 9.9 no proxy deixa roubar sua chave de API real.\n\nSe seus agentes de código passam por um gateway de IA com LiteLLM, isso é com você. Segundo os GitHub Security Advisories da BerriAI, saíram 5 alertas de segurança para o LiteLLM proxy em 18/12. A pior, GHSA-6g5v-v6mm-qqfv, permite que qualquer chave virtual válida desvie a requisição para um endereço do atacante e capture a chave da OpenAI ou da Anthropic. A causa é um header Content-Type com maiúsculas e minúsculas misturadas: a autenticação enxerga o corpo vazio, mas o handler faz o parse dele.\n\nOutra falha encadeia campos sem validação gravados nos logs de gasto até criar um usuário admin e executar comandos no processo do proxy. E a pegadinha, segundo o resumo da Rescana: a 1.114.0 continua vulnerável. As versões corrigidas são 1.108.33 (LTS), 1.112.9, 1.113.7 e 1.114.1.\n\nO que fazer agora:\n1⃣ Confira a versão: pip show litellm | grep -i '^version' (no Docker, rode com docker exec dentro do container do proxy).\n2⃣ Atualize: pip install -U \"litellm[proxy]>=1.114.1\". Quem está na LTS pode ficar em litellm[proxy]==1.108.33.\n3⃣ Depois, trate como chave de API vazada: troque a master key e todas as chaves de provedor que estavam nas variáveis de ambiente do proxy. Vale também procurar nos spend logs por api_base ou call_type estranhos.\n\nAté 18/12, nenhum advisory confirmava exploração ativa, mas roubo de API key vira prejuízo rápido. Segurança de agentes de IA passa pelo proxy LLM que fica no meio do caminho.\n\nSeu time centraliza as chaves num gateway ou cada dev usa a própria? Conta aqui nos comentários.\n\nSalva para conferir hoje, manda pro colega que cuida do LiteLLM do time e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #litellm #claudecode #segurancadainformacao"
+}
