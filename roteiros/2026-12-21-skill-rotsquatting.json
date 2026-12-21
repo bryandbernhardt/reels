@@ -1,0 +1,59 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "formato": "carrossel",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA SKILLS",
+      "text": "Sua skill pode instalar pacote de um estranho",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O nome abandonado vira brecha",
+      "body": "A skill manda instalar um pacote ou repo que sumiu. Quem registrar esse nome controla o que seu agente instala.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "200 mil downloads em 48 h",
+      "body": "Foi o que a Bloom Security mediu ao registrar mais de 870 nomes livres com placeholder inofensivo. Até 18/12, a CSA não via ataque real.",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "Checagem 1: o que suas skills instalam?",
+      "lang": "bash",
+      "code": "# liste os comandos de instalação\ngrep -rnE '(npx|bunx|uvx|pipx?|dlx) ' \\\n  ~/.claude/skills .claude/skills \\\n  CLAUDE.md AGENTS.md 2>/dev/null",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "Checagem 2: escopo falso e placeholder",
+      "lang": "bash",
+      "code": "# @anthropic/ não é oficial\n# o certo é @anthropic-ai/\ngrep -rniE '@anthropic/|owner/repo' \\\n  ~/.claude/skills .claude/skills \\\n  CLAUDE.md AGENTS.md 2>/dev/null",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "Checagem 3: deu E404? Remova.",
+      "code": "$ npm view pacote-que-sumiu name\n!npm error code E404\n!npm error 404 Not Found\n$ npm view @anthropic-ai/sdk name\n+@anthropic-ai/sdk",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "title": "Checklist anti-rotsquatting",
+      "body": "1. Liste os installs\n2. Cace @anthropic/ e OWNER/REPO\n3. E404 ou 404? Remova\n4. Fixe versão e commit\n5. Revise CLAUDE.md em PR",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Salva e manda pro dev que usa Claude Code",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "⚠️ Seu agente de IA pode instalar o que um desconhecido publicar amanhã.\n\nO nome disso é skill rotsquatting. A skill é legítima, mas manda instalar um pacote ou repositório que não existe mais: pacote apagado, repo renomeado, conta deletada. Quem registrar o nome passa a controlar o que o agente instala, com as suas permissões.\n\nA Bloom Security registrou mais de 870 desses nomes abandonados com placeholders inofensivos e contou mais de 200 mil downloads em 48 horas. Um exemplo: 549 skills citam pacotes no escopo npm @anthropic/, de uma conta sem ligação aparente com a Anthropic. O oficial é @anthropic-ai/.\n\nRessalva importante: segundo a Cloud Security Alliance, até 18/12 não havia ataque real, CVE nem ator de ameaça reportado, e os números da Bloom ainda não foram reproduzidos de forma independente, exceto numa amostra pequena. É uma brecha na supply chain dos agentes, não um incidente. Dá tempo de fechar.\n\nComo auditar suas skills hoje:\n1⃣ Liste o que suas skills do Claude Code e seus arquivos CLAUDE.md e AGENTS.md mandam instalar (npx, uvx, pip, dlx) e procure @anthropic/ e placeholders como OWNER/REPO.\n2⃣ Confira cada nome: npm view NOME name no npm, ou a API JSON do PyPI para o NOME. E404 ou 404 quer dizer referência quebrada, então remova a referência antes que alguém registre um pacote malicioso npm no lugar.\n3⃣ Fixe versão e commit (npx pacote@1.4.2, git checkout no hash) e revise mudanças em skills e arquivos de instrução em PR, como se fossem mudanças de CI.\n\nSegurança de agentes de IA também é revisar o que você manda o agente rodar. Se você já conhece slopsquatting, pense nisso como o primo que nasce do abandono e não da alucinação.\n\nVocê lê os comandos de instalação antes de adicionar uma skill nova? Conta aqui nos comentários.\n\nSalva para rodar as checagens hoje, manda pro colega que instala skill sem ler e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #claudecode #segurancadainformacao #devsecops"
+}
