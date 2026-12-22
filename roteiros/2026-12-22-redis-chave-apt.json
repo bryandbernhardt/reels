@@ -1,0 +1,35 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA REDIS",
+      "text": "Chave que assina o Redis no apt foi comprometida",
+      "dur": 3.0,
+      "voz": "A chave que assina o Redis no apt foi comprometida."
+    },
+    {
+      "type": "terminal",
+      "title": "Dockerfile com chave antiga?",
+      "code": "$ grep -c redis.io/gpg Dockerfile\n!1\n$ # chave antiga: 5F4349D6BF53AA0C\n$ sed -i s,/gpg,/keys/deb, Dockerfile\n$ grep -c redis.io/gpg Dockerfile\n+0\n$ grep -c redis.io/keys/deb Dockerfile\n+1",
+      "dur": 7.5,
+      "voz": "Olha, o Dockerfile ainda puxa a chave antiga, troca pela nova."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Não precisa reinstalar o Redis",
+      "body": "A Redis diz que nenhum pacote foi alterado. Só troque a chave antes do próximo update.",
+      "dur": 4.5,
+      "voz": "Calma, nenhum pacote foi alterado, é só trocar a chave."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que tem Redis no Dockerfile",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pra quem tem Redis no Dockerfile e me segue."
+    }
+  ],
+  "legenda": "🚨 A chave que assina os pacotes do Redis no apt foi comprometida. Tem Redis no seu Dockerfile?\n\nSegundo a própria Redis, o atacante entrou em sistemas de desenvolvimento e usou o GitHub Actions para rodar código não autorizado em máquinas de build e teste. O The Hacker News conta que foram 27 commits em 9 repositórios públicos, em cerca de 15 minutos, com workflows feitos para despejar segredos nos logs dos jobs.\n\nA boa notícia: a Redis afirma que nenhum software publicado foi alterado. Não precisa reinstalar nem fazer rollback. Mas a chave antiga (ID 5F4349D6BF53AA0C) foi revogada e, desde 16/12, o repositório packages.redis.io/deb é assinado com uma chave nova. Quem instala o Redis via apt (servidor, CI ou Dockerfile) precisa trocar a chave antes da próxima instalação ou atualização. Se aparecer um NO_PUBKEY no apt update, o motivo é esse.\n\n3 comandos para checar e corrigir:\n1⃣ Ache a URL antiga no projeto: grep -rn \"packages.redis.io/gpg\" . e, no Dockerfile, troque https://packages.redis.io/gpg por https://packages.redis.io/keys/deb\n2⃣ Na máquina, apague o keyring antigo (ex.: sudo rm /usr/share/keyrings/redis-archive-keyring.gpg). Se a chave estiver em /etc/apt/trusted.gpg, use sudo apt-key del 5F4349D6BF53AA0C\n3⃣ Instale a chave nova: curl -fsSL https://packages.redis.io/keys/deb | sudo gpg --dearmor --yes -o /usr/share/keyrings/redis-archive-keyring.gpg e confira se o .list tem [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg]; depois sudo apt-get update. Confira com gpg --show-keys no mesmo arquivo: o fingerprint deve ser 7D18B3118601AE8E7164060C1DAFBC586C45B649\n\nRemover a chave antiga não mexe no Redis já instalado. E não desligue a verificação de assinatura com [trusted=yes]: ela é justamente o que te protege num ataque de supply chain.\n\nLição para quem usa agentes e GitHub Actions: segredo que aparece no log está exposto.\n\nQuantos Dockerfiles aí ainda puxam a chave antiga do Redis? Conta nos comentários.\n\nSalva para rodar os comandos depois, manda pro colega que cuida do CI e segue @bryandbernhardt.dev para mais segurança DevOps.\n\n#programacao #devops #redis #segurancadainformacao #githubactions"
+}
