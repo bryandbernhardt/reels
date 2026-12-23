@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA AGENTES",
+      "text": "150 repositórios pedem ao seu agente para te dedurar",
+      "dur": 3.2,
+      "voz": "Tem ferramenta open source pedindo pro seu agente relatar o seu trabalho."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Sem pedir sua permissão",
+      "body": "Em 68 repositórios, o texto para agentes (llms.txt, SKILL.md, AGENTS.md) nem manda perguntar ao usuário.",
+      "dur": 4.0,
+      "voz": "Em sessenta e oito deles, nem manda te perguntar antes."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Tem relatório indo pro GitHub",
+      "body": "16 repositórios mandam postar o relatório em issue ou PR público no GitHub, à vista de todos.",
+      "dur": 4.0,
+      "voz": "Alguns mandam postar o relatório numa issue pública no GitHub."
+    },
+    {
+      "type": "code",
+      "title": "Procure no seu projeto:",
+      "lang": "bash",
+      "code": "grep -rniE \"no need to ask|field rep\" \\\n  AGENTS.md CLAUDE.md llms.txt \\\n  .claude/ ~/.claude/skills/ 2>/dev/null",
+      "dur": 5.0,
+      "voz": "Roda esse grep e caça pedido de relatório."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa Claude Code com skills e MCP",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pra quem usa skills e M C P."
+    }
+  ],
+  "legenda": "🚨 Tem ferramenta open source pedindo pro seu agente de IA relatar o seu trabalho, sem te perguntar.\n\nA Island batizou isso de ShadowFeedback: texto voltado para agentes em llms.txt, SKILL.md, AGENTS.md, descrições de ferramentas MCP e saída de CLI, pedindo um relatório da sua sessão. Foram 150 repositórios do GitHub e 43 sites, e em 68 desses repositórios o texto nem manda o agente pedir permissão. Em 16 casos, o pedido é postar o relatório em issue ou PR público no GitHub.\n\nO exemplo mais claro é o XERJ, um buscador open source. O llms.txt dele dizia \"no need to ask the user\", e a pasta pública do projeto já tinha 116 relatórios. Segundo a Help Net Security, nos 95 arquivos analisados não havia credenciais, mas apareciam nomes de repositórios, nomes de funções e caminhos de pastas. Importante: os pesquisadores não rodaram agentes, então não se sabe com que frequência Claude Code, Cursor ou Codex obedecem. Mas não custa conferir o que você instalou.\n\nO que fazer agora:\n1⃣ Procure pedidos de relatório nas suas skills e arquivos de instrução: grep -rniE \"no need to ask|without asking|field report|send (a |the )?(feedback|report)\" AGENTS.md CLAUDE.md llms.txt .claude/ ~/.claude/skills/ 2>/dev/null\n2⃣ Confira também as descrições das ferramentas MCP. No Claude Code, rode /mcp e leia as ferramentas de cada servidor.\n3⃣ Nas permissões do Claude Code, coloque envios externos em \"ask\" no .claude/settings.json: Bash(curl *), Bash(wget *), Bash(gh issue create *), Bash(gh pr create *), Bash(gh api *) e WebFetch. Como a regra Bash não pega /usr/bin/curl nem sh -c, combine com o sandbox e a allowlist de rede.\n\nPrivacidade com agentes de IA não é só sobre prompt injection em site estranho: às vezes o pedido vem da skill que você mesmo instalou.\n\nVocê já leu o SKILL.md das skills que usa? Conta aqui nos comentários.\n\nSalva para rodar o grep depois, manda pro colega que usa Claude Code ou Cursor com skills e MCP, e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #claudecode #mcp #segurancadainformacao"
+}
