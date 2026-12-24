@@ -1,0 +1,59 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "CLAUDE CODE: PRAZO 16/02",
+      "text": "Em 16/02, seu CI pode quebrar sem erro claro",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O que muda e quem sofre",
+      "body": "A partir de 16/02/2027, o modo auto vai exigir checagem no servidor. Afeta claude -p no CI, runners self-hosted e gateways de LLM.",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "1. Versão do Claude Code",
+      "lang": "bash",
+      "code": "# precisa: 2.1.345 ou maior\nclaude --version\n# corrigir (ou: claude update)\nnpm install -g \\\n  @anthropic-ai/claude-code@latest",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "2. Agent SDK (TS e Python)",
+      "lang": "bash",
+      "code": "# TS 0.3.345+ | Python 0.2.192+\nnpm ls @anthropic-ai/claude-agent-sdk\nnpm install \\\n  @anthropic-ai/claude-agent-sdk@latest\npip show claude-agent-sdk\npip install -U claude-agent-sdk",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "3. GitHub Action no @v1",
+      "lang": "bash",
+      "code": "# precisa: @v1 ou v1.0.298+\ngrep -rn \"claude-code-action@\" \\\n  .github/workflows/\n# no workflow, deixe assim:\nuses: anthropics/claude-code-action@v1",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "4. Runner self-hosted: limpe isso",
+      "lang": "bash",
+      "code": "env | grep CLAUDE_CODE_AUTO_MODE_SERVER\ngrep -rn \\\n  \"CLAUDE_CODE_AUTO_MODE_SERVER\" .\n# apague do .env/workflow/runner:\n# CLAUDE_CODE_AUTO_MODE_SERVER=0",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "Checklist antes de 16/02",
+      "code": "+Claude Code 2.1.345+\n+Agent SDK TS 0.3.345+\n+Agent SDK Python 0.2.192+\n+claude-code-action@v1\n+sem CLAUDE_CODE_AUTO_MODE_SERVER=0\n+todo claude -p atualizado\n+gateway repassa sem alterar",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Salva e manda pra quem cuida do CI do time",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "⏳ Dia 16/02/2027 o modo auto do Claude Code muda, e o seu CI pode quebrar sem avisar.\n\nSegundo o changelog oficial da Anthropic (Claude Changelog), a partir dessa data o modo auto passa a exigir checagens de segurança no servidor, e as checagens no cliente deixam de funcionar. O mesmo aviso diz que, sem atualizar, scripts, jobs de CI e runners podem falhar, às vezes sem mensagem de erro clara. Quem roda claude -p no CI, usa runners self-hosted ou passa por um gateway de LLM está na lista de afetados.\n\nChecklist para fazer hoje:\n1⃣ Claude Code 2.1.345 ou maior: confira com claude --version e atualize com npm install -g @anthropic-ai/claude-code@latest (ou claude update).\n2⃣ Claude Agent SDK: TypeScript 0.3.345+ (npm ls @anthropic-ai/claude-agent-sdk) e Python 0.2.192+ (pip show claude-agent-sdk). Para atualizar, use @latest no npm ou pip install -U.\n3⃣ Claude Code no GitHub Actions: procure claude-code-action@ nos seus workflows e deixe em anthropics/claude-code-action@v1 (ou v1.0.298+).\n4⃣ Runners self-hosted: remova CLAUDE_CODE_AUTO_MODE_SERVER=0 do .env, do workflow e da config do runner. Se ela ficar, as ações podem ser bloqueadas.\n5⃣ Gateway ou proxy (LiteLLM, gateway da empresa): ele precisa repassar requisições e respostas sem alterar e rotear para um modelo Claude.\n\nDica extra: rode grep -rn \"claude -p\" .github/ scripts/ Makefile 2>/dev/null para achar todo lugar onde o agente de IA roda no CI/CD sem interface. Cada um precisa da versão nova.\n\nMelhor descobrir agora do que com o pipeline quebrado em fevereiro, procurando um erro que nem aparece no log.\n\nOnde você roda o Claude Code hoje: só no terminal ou também no CI? Conta aqui nos comentários.\n\nSalva esse checklist, manda pra quem cuida do CI do time e segue @bryandbernhardt.dev para mais sobre agentes de IA.\n\n#programacao #agentesdeia #claudecode #githubactions #devops"
+}
