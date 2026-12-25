@@ -1,0 +1,43 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA PYMILVUS",
+      "text": "pymilvus 3.0.6 tentava roubar suas chaves do Claude Code",
+      "dur": 2.8,
+      "voz": "Um import do pymilvus três ponto zero ponto seis caça seus tokens."
+    },
+    {
+      "type": "terminal",
+      "title": "Você instalou a 3.0.6?",
+      "code": "$ pip show pymilvus\nName: pymilvus\nVersion: 3.0.6\n!versão com ladrão de credenciais\n$ pip install 'pymilvus==3.0.5'\n+Successfully installed pymilvus-3.0.5",
+      "dur": 6.0,
+      "voz": "Se aparecer a infectada, volta pra três ponto zero ponto cinco."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Alvo: ~/.claude e ~/.codex",
+      "body": "Ele vasculha variáveis de ambiente, ~/.aws, credenciais Git e configs do Claude Code, Codex e Gemini.",
+      "dur": 3.5,
+      "voz": "Ele vasculha as configs do Claude Code e do Codex."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Instalou? Troque os tokens",
+      "body": "Um bug impediu o envio, mas troque tokens de IA, de nuvem e Git, e recrie o venv.",
+      "dur": 3.8,
+      "voz": "Um bug travou o envio, mas troca os tokens assim mesmo."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que faz RAG com Milvus",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 2.4,
+      "voz": "Manda pra quem usa Milvus."
+    }
+  ],
+  "legenda": "🚨 Um simples import do pymilvus 3.0.6 tentava levar os tokens do seu Claude Code.\n\nSegundo a Semgrep, a versão maliciosa do SDK Python do Milvus ficou cerca de 30 minutos no PyPI em 22/12 e trazia umas 163 linhas no __init__.py que rodam em segundo plano no import. O alvo: variáveis de ambiente, ~/.aws, ~/.kube, credenciais Git e as configs de ferramentas de IA como ~/.claude, ~/.codex e Gemini.\n\nO detalhe que assusta: de acordo com a Semgrep, o atacante não roubou token do PyPI. Usou a conta de automação do próprio projeto para um commit direto na master, e o workflow oficial com Trusted Publishing publicou o pacote. Ou seja, ataque de cadeia de suprimentos pelo canal oficial. A boa notícia, segundo a SafeDep ao The Hacker News, é que um bug fez o stealer travar antes do envio e não há evidência de roubo, mas a recomendação continua sendo trocar as credenciais.\n\nSe você faz RAG ou usa o Milvus como banco vetorial, confere agora:\n1⃣ Rode pip show pymilvus (sem importar o pacote). Se aparecer Version: 3.0.6, você pegou a versão com malware.\n2⃣ Fixe a última versão limpa conhecida: pip install --no-cache-dir 'pymilvus==3.0.5'. A Semgrep recomenda a 3.0.5 até os mantenedores explicarem o comprometimento.\n3⃣ Se a 3.0.6 chegou a ser instalada, troque os tokens do Claude Code, Codex e OpenAI, as chaves de AWS e Azure, o kubeconfig e os tokens Git, e recrie venvs, imagens Docker e caches de CI.\n\nVocê fixa versão com hash no seu projeto ou ainda deixa o pip puxar a mais nova? Conta aqui nos comentários.\n\nSalva esse post, manda pro colega que mexe com Milvus e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #python #segurancadainformacao #claudecode #agentesdeia"
+}
