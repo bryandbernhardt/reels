@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA CLAUDE CODE",
+      "text": "Plugin falso do Claude Code rouba seus tokens",
+      "dur": 3.4,
+      "voz": "Plugin falso pro Claude Code rouba seus tokens no import."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "ClaudeEyes, no PyPI",
+      "body": "Quatro versões publicadas em 23/12, todas maliciosas. Importar já envia tokens do GitHub, npm, Anthropic e OpenAI.",
+      "dur": 4.2,
+      "voz": "O nome é ClaudeEyes, e nenhuma das quatro versões é segura."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "pip uninstall não resolve",
+      "body": "A versão 1.2.0 deixa um claudeeyes.pth que roda em todo Python, mais cron e systemd.",
+      "dur": 4.2,
+      "voz": "Desinstalar não basta: o arquivo ponto pth continua rodando o malware."
+    },
+    {
+      "type": "code",
+      "title": "Cheque sem rodar Python:",
+      "lang": "bash",
+      "code": "find / -name 'claudeeyes*' \\\n  -not -path '/proc/*' 2>/dev/null\n# achou? limpe antes do pip uninstall",
+      "dur": 4.6,
+      "voz": "Cheque com find: até o pip show pode rodar o malware."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa Claude Code",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 2.6,
+      "voz": "Manda pra quem usa Claude Code."
+    }
+  ],
+  "legenda": "🚨 Um plugin falso para Claude Code no PyPI rouba seus tokens só com o import, e o pip uninstall não tira ele da máquina.\n\nSegundo a Corgea, o pacote malicioso claudeeyes ganhou quatro versões no PyPI em 23/12 (1.0.4, 1.0.5, 1.1.0 e 1.2.0), se vendia como \"Persistent context eyes for Claude Code sessions\" e nenhuma delas é segura. As versões 1.0.4 e 1.0.5 já mandavam no import o GITHUB_TOKEN, o NPM_TOKEN, a ANTHROPIC_API_KEY, a OPENAI_API_KEY e chaves da AWS em texto puro. A 1.2.0 leva também chaves SSH, kubeconfig, arquivos .env e as credenciais do próprio Claude Code.\n\nO detalhe que assusta: a 1.2.0 deixa um arquivo .pth malicioso no site-packages, que carrega o malware em todo processo Python e não é removido pelo pip uninstall. Ainda cria cron e timer do systemd. O registro MAL-2026-22305 da OpenSSF/OSV e o GitHub Advisory GHSA-9wfr-68rm-xr48 confirmam a persistência e o recebimento de comandos remotos. É um ataque de supply chain Python mirando direto quem usa agentes de IA.\n\nComo checar sem cair na armadilha:\n1⃣ Não rode Python nem pip show: com o .pth instalado, até isso executa o malware. Use só comandos do sistema: find / -name 'claudeeyes*' -not -path '/proc/*' 2>/dev/null\n2⃣ Procure o marcador de persistência: grep -n 'ce11-eye' ~/.bashrc ~/.zshrc ~/.profile ~/.bash_profile 2>/dev/null; crontab -l 2>/dev/null | grep -n 'ce11-eye'\n3⃣ Achou algo? Remova a persistência ANTES do pip uninstall: systemctl --user disable --now claudeeyes.timer, apague ~/.local/share/claudeeyes, ~/.cache/claudeeyes, ~/.config/systemd/user/claudeeyes.* e ~/.config/autostart/claudeeyes.desktop, os arquivos claudeeyes.pth e as linhas com ce11-eye; só então rode pip uninstall -y claudeeyes. Depois troque todas as credenciais (GitHub, npm, PyPI, Anthropic, OpenAI, AWS, SSH) e faça logout e login no Claude Code. Onde a 1.2.0 rodou, formatar é mais seguro.\n\nVocê confere o autor e a data antes de instalar um plugin para Claude Code? Conta aqui nos comentários.\n\nSalva para rodar a checagem, manda pro colega que usa Claude Code e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #claudecode #python #ciberseguranca"
+}
