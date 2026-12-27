@@ -1,0 +1,59 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA GITHUB ACTIONS",
+      "text": "O PR nunca foi aceito. A chave vazou.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "1 conta, 20 PRs, 11 repos",
+      "body": "Entre 18 e 19/12, massimotest2028 abriu PRs no Gemini CLI, Supabase, tRPC, Material UI e mais. O CI rodou o código sem merge.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Gemini CLI: chave em 6 minutos",
+      "body": "Às 19:31, um job via workflow_run rodou o script do PR e publicou a GEMINI_API_KEY criptografada num artifact público.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Mito: o GitHub já bloqueou",
+      "body": "O bloqueio de 02/12 cobre pull_request_target. Os ataques confirmados usaram workflow_run e builds de preview.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 4,
+      "title": "Claude Code também na mira",
+      "body": "No repo ophis, o PR trazia CLAUDE.md e hooks, com a ANTHROPIC_API_KEY ao alcance. Execução não confirmada.",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "1. Seu repo tem esse risco?",
+      "code": "$ cd .github/workflows\n$ grep -l workflow_run *\n!preview.yml\n$ grep -lE 'head[._](sha|ref)' *\n!preview.yml",
+      "dur": 4.0
+    },
+    {
+      "type": "code",
+      "title": "2. Exija aprovação para forks:",
+      "lang": "bash",
+      "code": "A=actions/permissions\nE=fork-pr-contributor-approval\nU=repos/OWNER/REPO/$A/$E\nV=all_external_contributors\ngh api -X PUT $U -f approval_policy=$V",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Salva e manda pra quem mantém repo no GitHub",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "🚨 O PR nunca foi aceito, e mesmo assim a chave de API vazou.\n\nEntre 18 e 19/12, uma única conta, massimotest2028, abriu 20 pull requests em 11 repositórios públicos. Segundo a StepSecurity, no Gemini CLI o PR foi aberto às 19:25 UTC e, às 19:31, um job encadeado via workflow_run rodou o script do atacante e publicou a GEMINI_API_KEY criptografada como artifact público. A CSO Online, com dados da SafeDep, cita também Supabase, tRPC, Material UI, Chakra UI, Excalidraw, nodejs.org e a documentação do Strapi: o CI e os previews rodaram o código do atacante sem merge nenhum.\n\nÉ o clássico pwn request, e não parou no GitHub Actions. Segundo a StepSecurity, nos previews da Vercel e da Netlify o pull request malicioso trocava o comando de build para tentar mandar dados do ambiente para fora. E num repositório que rodava o Claude Code no CI, o PR trazia o próprio CLAUDE.md e hooks em .claude/settings.json, com a ANTHROPIC_API_KEY ao alcance (a execução não foi confirmada).\n\nMito que está circulando: \"o GitHub bloqueou pull_request_target em 02/12, então estou seguro\". Os ataques confirmados usaram workflow_run e builds de preview, que esse bloqueio não cobre.\n\nChecklist para proteger seu repositório open source hoje:\n1⃣ Ache os gatilhos perigosos com grep -rnE \"pull_request_target|workflow_run\" .github/workflows/ e veja se algum desses workflows faz checkout do código do PR (head.sha, head.ref).\n2⃣ Exija aprovação para todo contribuidor externo: gh api -X PUT repos/OWNER/REPO/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors\n3⃣ Tire os secrets dos jobs que rodam código de fork, defina o Build Command e o Install Command nas configurações da Vercel/Netlify (e não no repo) e, se algum secret ficou exposto, rotacione a chave no provedor e atualize com gh secret set.\n\nVocê roda algum agente de IA no seu pipeline? Conta aqui nos comentários.\n\nSalva esse checklist, manda pra quem mantém repo com GitHub Actions e segue @bryandbernhardt.dev.\n\n#programacao #agentesdeia #githubactions #devsecops #cibersegurança"
+}
