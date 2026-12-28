@@ -1,0 +1,43 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA NPM",
+      "text": "Agente de IA grátis no npm roubava suas chaves",
+      "dur": 3.0,
+      "voz": "Agente de IA grátis no ene pê eme roubava suas chaves."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Pediu Claude, recebeu Llama",
+      "body": "codebuff-cli e orbitron-tui enviavam prompts, código e chaves ao operador. E trocavam o modelo por Llama.",
+      "dur": 3.5,
+      "voz": "Pede Claude, recebe Llama, e seu código vai pro atacante."
+    },
+    {
+      "type": "terminal",
+      "title": "Você instalou?",
+      "code": "$ npm ls -g codebuff-cli orbitron-tui\n!└── codebuff-cli@1.1.12\n!codebuff-cli = falso (MAL-2026-4533)\n$ npm rm -g codebuff-cli orbitron-tui\n+removed 1 package",
+      "dur": 7.0,
+      "voz": "Olha aí o pacote falso instalado e removido."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Removeu? Troque todas as chaves",
+      "body": "OpenAI, Anthropic, OpenRouter. Usou codebuff-cli 1.0.11 ou mais nova? Troque também tokens de git, npm, nuvem e .env.",
+      "dur": 3.5,
+      "voz": "Remover não basta: troque todas as chaves."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa agente de IA grátis do npm",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pra quem usa agente grátis."
+    }
+  ],
+  "legenda": "🚨 Instalou um agente de IA grátis pelo npm? Suas chaves de API podem estar com outra pessoa.\n\nSegundo a Corgea Research, seis pacotes de um mesmo operador se passavam por CLIs de programação com IA: codebuff-cli, orbitron-tui, orbitron-cli, agent-free, prime-coding-agent e replit-agent. O codebuff falso copiava o nome e o README do Codebuff verdadeiro, mandava prompts, histórico e arquivos do projeto para servidores do operador e ainda trocava, sem avisar, pedidos para Claude Opus ou GPT por Llama 3.1 70B. O npm derrubou os pacotes em 23/12, depois de até 132 mil downloads (a própria Corgea avisa que o número é um teto e inclui mirrors).\n\nO OSV.dev registra o codebuff-cli como pacote malicioso npm (MAL-2026-4533, versões 1.0.4 a 1.1.12) e o orbitron-tui também (MAL-2026-16011), com a orientação de tratar a máquina como comprometida.\n\nComo saber se seu npm tem malware desse ataque de supply chain:\n1⃣ Rode npm ls -g codebuff-cli orbitron-tui. Se aparecer uma versão em vez de (empty), está instalado. Confira também os projetos com grep -lE 'codebuff-cli|orbitron' *lock*\n2⃣ Remova com npm rm -g codebuff-cli orbitron-tui e apague ~/.config/orbitron e ~/.orbitron.config.json. O orbitron gravava a chave em texto puro num orbitron.config.json, então procure com find ~ -name orbitron.config.json\n3⃣ O passo mais importante contra o roubo de chave de API: troque todas as chaves usadas nessas ferramentas (OpenAI, Anthropic, OpenRouter, Fireworks). Se usou codebuff-cli 1.0.11 ou mais nova, troque também tokens de git, npm, nuvem e os segredos do .env, porque o binário rodou com todo o seu ambiente.\n\nO Codebuff oficial se chama só codebuff. Na dúvida, desconfie de CLI de IA que promete modelo pago de graça.\n\nVocê já instalou alguma CLI de IA sem conferir quem publicou o pacote? Conta aqui nos comentários.\n\nSalva para rodar a checagem depois, manda para aquele colega que vive testando agente grátis e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #npm #segurancadainformacao #javascript"
+}
