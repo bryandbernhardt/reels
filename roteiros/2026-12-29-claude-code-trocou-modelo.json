@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA CLAUDE CODE",
+      "text": "Claude Code trocou seu modelo e resetou seu effort",
+      "dur": 3.4,
+      "voz": "Atualizou o Claude Code? Foi pro Opus cinco ponto seis."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Effort salvo não veio junto",
+      "body": "Na 2.1.354, o Opus 5.6 virou padrão e começa em medium. O effort salvo no 5.5 não migrou.",
+      "dur": 3.8,
+      "voz": "Tinha deixado em high? Agora voltou pra medium."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Pedido sinalizado? Modelo mais antigo",
+      "body": "Mensagem sinalizada pode deixar a sessão num modelo antigo. Num teste, o claude -p não avisou.",
+      "dur": 4.4,
+      "voz": "Pedido sinalizado pode cair num modelo mais antigo, às vezes sem aviso."
+    },
+    {
+      "type": "code",
+      "title": "Confira e corrija:",
+      "lang": "bash",
+      "code": "/model\n/effort status\n/effort high\n/model claude-opus-5-6",
+      "dur": 4.6,
+      "voz": "Confere com barra model e barra effort status."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa Claude Code",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pra quem usa Claude Code e me segue."
+    }
+  ],
+  "legenda": "⚠️ Seu Claude Code pode estar rodando em outro modelo, com outro effort, e você nem percebeu.\n\nSegundo as release notes do Claude Code 2.1.354, de 21/12, o Opus 5.6 e o Sonnet 5.6 viraram os modelos padrão na maioria dos planos, e o effort começa em medium. O nível de effort e o auto-compact que você salvou para os modelos 5.5 não foram levados: se você usava high, voltou para medium sem aviso.\n\nTem mais: quando uma mensagem é sinalizada por um safeguard, o Claude Code reexecuta o pedido num modelo de fallback, às vezes mais antigo, e a sessão continua nele até você rodar /model. Num teste publicado pelo bestagent.dev em 23/12, no Claude Code 2.1.357, 24 de 55 execuções com claude -p no Opus 5.6 caíram para o Opus 5.5, e a saída de texto padrão não mencionou a troca. Só o stream-json mostrou o evento model_refusal_fallback.\n\nComo conferir e corrigir:\n1⃣ Dentro do Claude Code, rode /model para ver em qual modelo a sessão está. Se caiu num mais antigo, volte com /model claude-opus-5-6.\n2⃣ Rode /effort status para ver o nível atual e /effort high para salvar de novo no Opus 5.6. Repita no Sonnet 5.6 se usar. Lembre que a variável CLAUDE_CODE_EFFORT_LEVEL tem prioridade sobre o /effort.\n3⃣ Não quer troca automática? Em /config, mude \"Switch models when a message is flagged\" para Ask each time (switchModelsOnFlag: false): no modo interativo o Claude Code pergunta antes de trocar. Atenção: no claude -p o turno passa a terminar em recusa. Em scripts e CI com claude -p, use --output-format stream-json --verbose e procure model_refusal_fallback.\n\nPrefere continuar no 5.5? Use /model claude-opus-5-5 e fixe o ID completo nas configurações, porque o alias opus agora aponta para o 5.6. Configuração de agentes de IA também é parte do código.\n\nVocê já tinha notado que o effort voltou para medium? Conta aqui nos comentários.\n\nSalva esse post para conferir depois, manda para o colega que usa Claude Code todo dia e segue @bryandbernhardt.dev para mais sobre agentes de IA.\n\n#programacao #agentesdeia #claudecode #anthropic #devbrasil"
+}
