@@ -1,0 +1,59 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "3 VAZAMENTOS REVELADOS EM 10 DIAS",
+      "text": "Sua chave OpenAI ou Anthropic pode ter vazado",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "A chave vaza pelo fornecedor",
+      "body": "Toda chave colada numa ferramenta, num sandbox ou num .env é uma cópia. Quando o fornecedor é invadido, ela sai junto.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "PromptLayer: chaves roubadas",
+      "body": "Em 18 e 19/12, um invasor levou as chaves de provedores de IA guardadas pelos clientes. Em 22/12, a empresa anunciou que vai fechar.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "Mistral Vibe: sandboxes invadidos",
+      "body": "Parte dos sandboxes criados em 3 e 4/11 foi acessada. Podiam ter código, histórico das sessões e um token do GitHub com push e PRs.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 4,
+      "title": "AdalFlow: pacote PyPI ladrão",
+      "body": "As versões 1.1.5 a 1.1.13, de 24/12, roubavam variáveis com openai, anthropic, gemini e github, além de .env e chaves SSH.",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "Você instalou o AdalFlow?",
+      "code": "$ find / -name 'zzzz_adlrt.pth'\n$ find / -name '_adlrt.py'\n$ crontab -l | grep adalflow\n$ find / -name 'adalflow-*.dist-info'\n!1.1.5 a 1.1.13: máquina comprometida\n!achou? isole, não rode pip/python\n!rebaixar a versão NÃO basta",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 5,
+      "title": "Checklist de rotação para 2027",
+      "body": "Revogue no provedor, crie outra, troque nas apps e confira a cobrança. Depois: uma chave por ferramenta.",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Salva e manda pro dev que cola chave em tudo",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "🚨 Sua chave da OpenAI ou da Anthropic pode ter vazado sem você errar nada.\n\nForam 3 vazamentos revelados em 10 dias, todos por terceiros. Segundo o aviso oficial do PromptLayer, em 18 e 19/12 um invasor roubou as chaves de provedores de IA que os clientes guardavam lá, e em 22/12 a empresa anunciou que vai fechar. O The Hacker News contou que a Mistral avisou clientes de uma invasão em sandboxes do Vibe criados em 3 e 4/11, que podiam ter código do GitHub, histórico das sessões e um token do GitHub capaz de fazer push e abrir PRs. E a StepSecurity mostrou que o AdalFlow 1.1.5 a 1.1.13 no PyPI roubava variáveis com openai, anthropic, gemini e github, além de .env e chaves SSH.\n\nO padrão é um só: toda chave que você cola numa ferramenta, num sandbox ou num .env é mais uma cópia que vaza junto com o fornecedor.\n\nChecklist para fechar 2026:\n1⃣ Veja só os NOMES das variáveis com cara de segredo, sem imprimir valores: env | grep -iE 'key|token|secret' | cut -d= -f1. Depois liste onde mais elas estão: ferramentas de prompt, sandboxes de agentes e CI.\n2⃣ Usou PromptLayer ou um sandbox do Vibe afetado? Para trocar a chave: revogue direto no painel do provedor (OpenAI, Anthropic, Google Cloud), crie uma nova, troque nas apps e confira uso e cobrança. Revise os tokens do GitHub em Settings e procure pushes ou PRs que você não fez.\n3⃣ Confira o AdalFlow sem rodar pip nem python (o .pth do malware roda de novo): procure adalflow-*.dist-info (a versão está no nome da pasta), zzzz_adlrt.pth, _adlrt.py e o crontab com adalflow. Nos find, 2>/dev/null esconde os Permission denied. Se for 1.1.5 a 1.1.13, rebaixar NÃO basta: isole a máquina, remova a persistência, troque as chaves de outra máquina limpa, reconstrua a máquina e só então fixe adalflow==1.1.4.\n\nRegra para 2027: uma chave por ferramenta e por projeto, com limite de gasto e alerta de uso. Se o próximo fornecedor vazar, você revoga só aquela.\n\nEm quantos lugares a sua chave de IA está colada hoje? Conta aqui nos comentários.\n\nSalva esse checklist, manda pro dev que cola chave em toda ferramenta e segue @bryandbernhardt.dev.\n\n#programacao #inteligenciaartificial #segurancadainformacao #ciberseguranca #devsecops"
+}
