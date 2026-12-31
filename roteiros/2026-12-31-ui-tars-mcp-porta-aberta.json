@@ -1,0 +1,43 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA MCP",
+      "text": "Falha nota 10 em MCP da ByteDance já explorada",
+      "dur": 3.0,
+      "voz": "Falha nota dez no M C P da ByteDance, e já estão explorando."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Sem senha, aberto pra rede",
+      "body": "Em modo HTTP, mcp-server-commands escuta em todas as interfaces. Quem alcança a porta roda comandos e lê arquivos.",
+      "dur": 3.5,
+      "voz": "Sem senha, qualquer um na rede roda comandos na sua máquina."
+    },
+    {
+      "type": "terminal",
+      "title": "Sua porta está aberta?",
+      "code": "$ npm ls -g | grep agent-infra\n!├── @agent-infra/...commands@1.2.29\n$ lsof -nP -iTCP -sTCP:LISTEN\n!node 4242 dev ... TCP *:8089 (LISTEN)\n!* = rede inteira, sem senha\n+stdio: sem --port/--host, sem porta",
+      "dur": 6.0,
+      "voz": "Instalado, e com a porta aberta pra rede."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Atualizar não basta: use stdio",
+      "body": "A 1.2.30 escuta em 127.0.0.1 por padrão, mas o DNS rebinding segue aberto. Tire --port/--host do config.",
+      "dur": 3.5,
+      "voz": "Atualizar não basta: use S T D I O, sem porta."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa MCP",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 3.0,
+      "voz": "Manda pra quem usa M C P."
+    }
+  ],
+  "legenda": "🚨 Um servidor MCP do UI-TARS, o agente de IA da ByteDance, rodando em modo HTTP, deixa qualquer pessoa da sua rede rodar comandos na sua máquina. E já estão explorando.\n\nA CVE-2026-81735 tem nota CVSS 10, a máxima. Segundo a Pluto Security, que descobriu a falha, o mcp-http-server passou a escutar em todas as interfaces ('::') quando nenhum host é informado, e os servidores mcp-server-commands e mcp-server-filesystem sobem sem autenticação. Quem alcança a porta executa comandos via run_command ou lê e grava seus arquivos: execução remota de código pura. A VulnCheck colocou a falha no seu catálogo KEV em 26/12 depois de ver tentativas de ataque, e o BleepingComputer noticiou a exploração em 29/12.\n\nA correção só chegou ao npm em 30/12: mcp-server-commands e mcp-server-filesystem 1.2.30, que escutam em 127.0.0.1 por padrão. Mas atualizar não resolve tudo. O repositório está arquivado, o mcp-http-server aparece como deprecated e uma segunda falha, de DNS rebinding (CVSS 9.6), continua sem correção.\n\nComo checar e se proteger:\n1⃣ Veja se está instalado: npm ls -g | grep agent-infra (as versões 1.2.0 a 1.2.29 são vulneráveis). Confira também o config do seu agente: grep -rn agent-infra ~/.cursor ~/.claude.json\n2⃣ Veja se a porta está aberta para a rede: lsof -nP -iTCP -sTCP:LISTEN | grep node. Se aparecer *:8089 (ou *:8080), está exposto para todo mundo; o mínimo aceitável é 127.0.0.1:8089. Atualize com npm up -g @agent-infra/mcp-server-commands (e o mcp-server-filesystem, se usar).\n3⃣ A proteção de verdade: tire --port e --host do config e rode o servidor MCP em stdio. É a única forma que também evita o DNS rebinding. Se a porta já ficou exposta, trate a máquina como comprometida e troque chaves SSH, credenciais de nuvem e tokens.\n\nSegurança no Model Context Protocol não é só escolher bons servidores: é saber onde eles estão escutando.\n\nVocê roda seus servidores MCP em stdio ou em HTTP? Conta aqui nos comentários.\n\nSalva para rodar a checagem depois, manda para aquele colega que vive instalando servidor MCP e segue @bryandbernhardt.dev para mais segurança com agentes de IA.\n\n#programacao #agentesdeia #mcp #segurancadainformacao #ciberseguranca"
+}
