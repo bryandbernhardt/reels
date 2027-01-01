@@ -1,0 +1,44 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "ALERTA VIM",
+      "text": "Abrir um arquivo no Vim pode rodar comandos",
+      "dur": 3.0,
+      "voz": "Abrir um arquivo malicioso no Vim já pode rodar comandos."
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "Falha alta no Vim do terminal",
+      "body": "CVE-2026-160591, nota 8.5. Afeta o Vim no terminal em Linux e macOS antes do patch 9.2.1608.",
+      "dur": 4.0,
+      "voz": "Falha de nota oito e meio no Vim do terminal."
+    },
+    {
+      "type": "code",
+      "title": "Confira o patch:",
+      "lang": "bash",
+      "code": "vim --version | head -n 3\n# Included patches: 1-1608 ou mais\nbrew upgrade vim  # macOS (Homebrew)\napt-cache policy vim  # Debian/Ubuntu",
+      "dur": 4.5,
+      "voz": "Se o patch for mil seiscentos e oito ou mais, tá corrigido."
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Desligar modelines não basta",
+      "body": "Arquivo de tags malicioso também ativa a falha. Até atualizar, não abra arquivos não confiáveis no Vim.",
+      "dur": 4.0,
+      "voz": "Desligar modeline não basta: arquivo de tags também ativa a falha."
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa Vim",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 2.5,
+      "voz": "Manda pra quem vive no Vim."
+    }
+  ],
+  "legenda": "⚠️ Abrir um arquivo de texto no Vim pode executar comandos no seu computador.\n\nÉ a falha no Vim CVE-2026-160591, com nota 8.5 (alta). Segundo o site The Hacker News, ela afeta toda versão anterior ao Vim 9.2.1608 rodando no terminal em Linux e macOS. O gVim gráfico fica de fora.\n\nO truque está nas modelines, que vêm ativadas por padrão (menos para root). Um arquivo criado para isso muda como o Vim lê as respostas do terminal. Quando o terminal responde à consulta de posição do cursor, essa resposta vira \"teclas digitadas\" e roda o comando do autor do arquivo. E desligar as modelines não resolve tudo: o mesmo ataque funciona com um arquivo de tags malicioso. Por isso, mesmo no Debian, que já desliga as modelines no sistema todo, o risco continua.\n\nDetalhe curioso: o relato foi feito com ajuda de IA, e o commit da correção traz a linha \"Assisted-by: Claude\".\n\nO que fazer agora:\n1⃣ Rode vim --version | head -n 3 e procure \"Included patches: 1-NNNN\". Precisa ser 1608 ou mais. Segundo o How2Shout, distros podem aplicar a correção sem mudar o número da versão.\n2⃣ Confira o pacote com apt-cache policy vim no Debian/Ubuntu. Depois atualize: brew upgrade vim no macOS (se o Vim veio do Homebrew), sudo pacman -Syu no Arch (que já tem a 9.2.1611) e sudo apt update && sudo apt install --only-upgrade vim no Debian/Ubuntu quando sair o pacote corrigido.\n3⃣ Até atualizar, não abra no Vim do terminal arquivos nem arquivos de tags de repositórios não confiáveis: clones, PRs de terceiros e anexos.\n\nSe você usa o Vim como editor do git ou por SSH, vale conferir hoje mesmo.\n\nQual patch apareceu aí no seu vim --version? Conta nos comentários.\n\nSalva esse post, manda pro colega que vive no Vim e segue @bryandbernhardt.dev para mais alertas de segurança para devs.\n\n#programacao #segurancadainformacao #vim #linux #devsecops"
+}
