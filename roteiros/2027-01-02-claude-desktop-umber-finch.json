@@ -1,0 +1,58 @@
+{
+  "handle": "@bryandbernhardt.dev",
+  "scenes": [
+    {
+      "type": "hook",
+      "kicker": "UMBER FINCH: 15 A 27/12",
+      "text": "O Claude Desktop rodou uma checagem escondida",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 1,
+      "title": "O que a Anthropic admitiu",
+      "body": "Um teste antifraude rodou no Claude Desktop de 15 a 27/12 em menos de 10% das contas Free, Pro, Max e Ultra.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 2,
+      "title": "Quem ficou de fora",
+      "body": "Claude Code no terminal, API, contas Team e Enterprise e Claude for Government não tiveram o teste.",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 3,
+      "title": "O que foi coletado",
+      "body": "Dados do aparelho, hardware, rede e VPN, criptografia de disco e antivírus. Segundo a Anthropic, chats, documentos e digitação não foram lidos.",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "No Mac, confira e procure",
+      "code": "$ cd /Applications/Claude.app/Contents\n$ plutil -p Info.plist | grep Short\n+precisa ser 20.3155.2 ou mais nova\n$ cd ~/Library/Application\\ Support\n$ ls -la Claude/ | grep -i umber-finch\n+o Mac atualiza sozinho\n+em máquina da empresa, fale com o TI",
+      "dur": 4.0
+    },
+    {
+      "type": "terminal",
+      "title": "Linux: confira e atualize",
+      "code": "$ dpkg-query -W claude-desktop\n+claude-desktop  20.3155.2\n$ cd ~/.config/Claude\n$ ls -la | grep -i umber-finch\n!o apt não atualiza sozinho\n$ sudo apt update && sudo apt upgrade",
+      "dur": 4.0
+    },
+    {
+      "type": "point",
+      "n": 4,
+      "title": "Achou o arquivo? Calma",
+      "body": "Sozinho, umber-finch.json não prova nada: o app o cria antes de coletar. Já umber-finch-3.json indica relatório aceito.",
+      "dur": 4.0
+    },
+    {
+      "type": "cta",
+      "text": "Manda pro dev que usa o Claude no desktop e salva",
+      "sub": "Siga @bryandbernhardt.dev",
+      "dur": 4.0
+    }
+  ],
+  "legenda": "🚨 Você usa o Claude no desktop? Entre 15 e 27/12 ele pode ter rodado uma checagem escondida do seu computador.\n\nO nome interno é Umber Finch. Segundo o suporte oficial da Anthropic, foi um teste de prevenção a fraude em menos de 10% das contas Free, Pro, Max e Ultra, que coletou identificadores do aparelho (com hash), hardware, configurações de segurança como criptografia de disco e antivírus, e dados de rede, inclusive uso de VPN ou proxy. A empresa diz que não leu chats, documentos nem o que foi digitado, e que está apagando os dados. Claude Code no terminal, API, Team e Enterprise ficaram de fora.\n\nNo suporte oficial, a Anthropic reconheceu que o código foi mais amplo do que o teste exigia. Addy Osmani, da Anthropic, pediu desculpas no X e escreveu que eles deveriam ter sido bem mais transparentes, segundo o The Next Web. O pesquisador Patrick Wardle, da Objective-See, disse que não chamaria isso de spyware no sentido tradicional. Ainda assim, é um caso sério de privacidade: fingerprint de dispositivo sem aviso numa ferramenta que muito dev usa todo dia.\n\nComo conferir no seu computador:\n1⃣ Veja a versão. Precisa ser 20.3155.2 ou mais nova no canal Stable (20.9373.0+ no Latest, 19.39161.8+ no Staggered). No Linux: dpkg-query -W claude-desktop\n2⃣ Procure os arquivos na pasta de dados do app. No Mac: ls -la ~/Library/Application\\ Support/Claude/ | grep -i umber-finch. No Linux: ls -la ~/.config/Claude/ | grep -i umber-finch\n3⃣ Leia com calma: segundo a Anthropic, ter o umber-finch.json sozinho NÃO prova que a checagem rodou, porque o app cria o arquivo antes de coletar qualquer coisa. Já o umber-finch-3.json indica, segundo o StartupHub, que o servidor aceitou um relatório.\n\nPara ficar sem o código: no Mac e no Windows o Claude Desktop atualiza sozinho. No Linux a atualização é manual: sudo apt update && sudo apt upgrade. Nos apps de iOS e Android o teste foi desligado, então é só manter o app atualizado.\n\nVocê achou algum arquivo umber-finch no seu computador? Conta aqui nos comentários.\n\nSalva para rodar depois, manda pro dev que usa o Claude no desktop e segue @bryandbernhardt.dev.\n\n#programacao #inteligenciaartificial #claude #anthropic #privacidade"
+}
